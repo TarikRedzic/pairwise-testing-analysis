@@ -1,0 +1,44 @@
+\chapter{Uvod}
+
+\section{Obrazloženje teme}
+
+\popuni{Objasniti problem kombinatorne eksplozije: sistem sa $k$ parametara
+od kojih svaki ima $v$ vrijednosti ima $v^k$ kombinacija, pa testiranje svih
+kombinacija brzo postaje nemoguće. Navesti zašto je pairwise testiranje
+praktičan odgovor na taj problem.}
+
+Empirijska istraživanja pokazuju da je velika većina softverskih defekata
+uzrokovana pojedinačnim vrijednostima parametara ili interakcijom svega dva
+parametra \cite{Kuhn04}. Zbog toga pokrivanje svih parova vrijednosti
+(\emph{pairwise} ili \emph{2-way} testiranje) otkriva veliki dio defekata uz
+neuporedivo manji broj testova od iscrpnog testiranja \cite{Nie11, Kuhn13}.
+
+\section{Cilj rada}
+
+Cilj ovog rada je savladavanje problema kombinatorne eksplozije pri
+testiranju sistema sa velikim brojem parametara primjenom tehnike
+kombinatornog testiranja parova. Istražuje se kako se uz definisanje
+poslovnih ograničenja (\emph{constraints}) broj testova drastično smanjuje
+bez gubitka pokrivenosti parova, te se ispituje u kojoj mjeri AI alati mogu
+samostalno generisati optimalne pairwise matrice u poređenju sa
+specijalizovanim algoritamskim generatorom Microsoft PICT \cite{PICT}.
+
+\section{Osnovni pojmovi}
+
+\paragraph{Pairwise pokrivenost.}
+Testni set postiže potpunu pairwise pokrivenost ako se za svaka dva
+parametra $P_i$ i $P_j$ svaki par njihovih vrijednosti $(a, b)$ pojavljuje u
+bar jednom testnom slučaju.
+
+\paragraph{Validni par.}
+Uz poslovna ograničenja neke kombinacije su nemoguće. Par je validan ako
+postoji bar jedna puna kombinacija koja ga sadrži i koja ne krši nijedno
+ograničenje. Cilj je pokriti 100\,\% validnih parova, a nijedan test ne smije
+kršiti ograničenja.
+
+\section{Struktura rada}
+
+\popuni{Po jedna rečenica o svakom poglavlju: u poglavlju~2 opisan je
+testirani sistem i alati, u poglavlju~3 metodologija i AI upiti, u
+poglavlju~4 rezultati, poređenje i dokazi o izvršenju, a u poglavlju~5
+kritički osvrt, nakon čega slijedi zaključak.}

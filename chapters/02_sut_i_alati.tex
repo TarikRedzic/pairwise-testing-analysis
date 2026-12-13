@@ -1,0 +1,42 @@
+\chapter{Testirani sistem i korišteni alati}
+
+\section{Opis testiranog sistema (SUT)}
+
+\popuni{Opisati izabrani sistem: naziv, URL, namjena, koje opcije
+filtriranja/pretrage ili koje konfiguracije okruženja (OS, browser,
+rezolucija, jezik, tip korisnika, način plaćanja) se testiraju i zašto je
+sistem pogodan za kombinatorno testiranje.}
+
+% Otkomentarisati kada dodate snimak ekrana u folder images/
+% \begin{figure}[!ht]
+%   \centering
+%   \includegraphics[width=0.8\textwidth]{sut.png}
+%   \caption{Izgled testiranog sistema}
+%   \label{fig:sut}
+% \end{figure}
+
+\section{Korišteni alati}
+
+Alati korišteni u radu prikazani su u tabeli~\ref{tab:alati}. Svi alati su
+besplatni.
+
+\begin{table}[!ht]
+  \caption{Korišteni alati}
+  \label{tab:alati}
+  \centering
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|p{2.4cm}|L|}
+    \hline
+    \textbf{Alat} & \textbf{Verzija} & \textbf{Namjena u radu} \\
+    \hline\hline
+    Microsoft PICT \cite{PICT} & \popuni{3.7.4} & Generisanje pairwise testnog seta uz ograničenja \\
+    \hline
+    \popuni{ChatGPT / Claude / Copilot} & \popuni{model, datum} & Generisanje pairwise matrice bez algoritamskog generatora \\
+    \hline
+    Python & \popuni{3.x} & Verifikacija pokrivenosti parova i ograničenja \\
+    \hline
+    Playwright \cite{Playwright} & \popuni{1.x} & Data-driven automatizacija testova nad SUT-om \\
+    \hline
+    Git i GitHub & -- & Verzionisanje koda i izvještaja, saradnja u grupi \\
+    \hline
+  \end{tabularx}
+\end{table}

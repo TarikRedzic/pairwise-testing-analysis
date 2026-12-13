@@ -1,0 +1,27 @@
+Ti si iskusan QA inženjer. Generiši pairwise (2-way) testni set za sistem
+sa sljedećim parametrima i vrijednostima:
+
+OS: Windows, macOS, Linux, Android
+Browser: Chrome, Firefox, Safari, Edge
+Rezolucija: 1920x1080, 1366x768, 390x844
+Jezik: Bosanski, Engleski, Njemacki
+TipKorisnika: Gost, Registrovan, Premium, Admin
+Placanje: Kartica, PayPal, Pouzecem
+Dostava: Standardna, Ekspresna, Digitalno
+
+Poslovna ograničenja (nijedan test ih ne smije prekršiti):
+C1: Ako je OS = macOS, Browser nije Edge.
+C2: Ako je Browser = Safari, OS je macOS.
+C3: Ako je Placanje = Pouzecem, Dostava nije Digitalno.
+C4: Ako je TipKorisnika = Gost, Placanje nije PayPal.
+C5: Ako je OS = Android, Rezolucija je 390x844.
+
+Zahtjevi:
+1. Testni set mora pokriti 100 % svih validnih parova vrijednosti
+   (par je validan ako postoji bar jedna kombinacija koja ga sadrži, a ne
+   krši nijedno ograničenje).
+2. Broj testnih slučajeva mora biti što manji.
+3. Ne koristi PICT niti bilo koji drugi vanjski generator ili kod.
+4. Rezultat vrati isključivo kao TSV tabelu sa zaglavljem
+   OS, Browser, Rezolucija, Jezik, TipKorisnika, Placanje, Dostava
+   (vrijednosti odvojene tabom), bez dodatnog teksta.

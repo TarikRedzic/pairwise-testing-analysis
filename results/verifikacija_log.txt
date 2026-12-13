@@ -1,0 +1,2 @@
+Ovaj fajl se zamjenjuje stvarnim izlazom skripte:
+python src/verifikacija.py src/pict_testovi.tsv src/ai_testovi.tsv > results/verifikacija_log.txt

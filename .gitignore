@@ -1,0 +1,36 @@
+# Pomoćni fajlovi LaTeX-a (nastaju pri svakom prevođenju)
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.lol
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.bbl
+*.blg
+*.idx
+*.ilg
+*.ind
+*.nlo
+*.nls
+
+
+# Python
+__pycache__/
+.venv/
+
+# Node / Playwright
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+
+# Sistem i editori
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

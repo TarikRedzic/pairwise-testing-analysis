@@ -1,0 +1,103 @@
+\chapter{Rezultati i evaluacija}
+\label{ch:rezultati}
+
+\section{Generisani testni setovi}
+
+PICT je generisao \popuni{M} testnih slučajeva (tabela~\ref{tab:pict}), a AI
+alat \popuni{A} testnih slučajeva (prilog~\ref{pril:ai}).
+
+% Ubaciti stvarni izlaz PICT-a; za dužu tabelu koristiti longtable
+\begin{table}[!ht]
+  \caption{Pairwise testni set generisan alatom PICT}
+  \label{tab:pict}
+  \centering
+  \small
+  \begin{tabular}{|c|c|c|c|c|c|c|c|}
+    \hline
+    \textbf{TC} & \textbf{OS} & \textbf{Browser} & \textbf{Rezol.} &
+    \textbf{Jezik} & \textbf{Korisnik} & \textbf{Plaćanje} & \textbf{Dostava} \\
+    \hline\hline
+    1 & \popuni{} & \popuni{} & \popuni{} & \popuni{} & \popuni{} & \popuni{} & \popuni{} \\ \hline
+    2 & \popuni{} & \popuni{} & \popuni{} & \popuni{} & \popuni{} & \popuni{} & \popuni{} \\ \hline
+    3 & \popuni{} & \popuni{} & \popuni{} & \popuni{} & \popuni{} & \popuni{} & \popuni{} \\ \hline
+  \end{tabular}
+\end{table}
+
+\section{Verifikacija pokrivenosti i poređenje}
+
+Obje matrice provjerene su skriptom \path{src/verifikacija.py}
+(prilog~\ref{pril:src}), koja generiše sve validne parove iz modela, računa
+koje parove pokriva svaka matrica i za svaki test provjerava ograničenja.
+Testovi koji krše ograničenja ne računaju se u pokrivenost. Rezultati su
+prikazani u tabeli~\ref{tab:poredjenje}.
+
+\begin{table}[!ht]
+  \caption{Poređenje PICT i AI generisanog testnog seta}
+  \label{tab:poredjenje}
+  \centering
+  \begin{tabularx}{\textwidth}{|L|c|c|}
+    \hline
+    \textbf{Metrika} & \textbf{PICT} & \textbf{AI (\popuni{alat})} \\
+    \hline\hline
+    Broj testnih slučajeva                        & \popuni{} & \popuni{} \\ \hline
+    Testova viška u odnosu na PICT                & --        & \popuni{} \\ \hline
+    Pokriveni validni parovi (od \popuni{238})    & \popuni{} & \popuni{} \\ \hline
+    Pokrivenost parova (\%)                       & \popuni{} & \popuni{} \\ \hline
+    Testovi koji krše ograničenja                 & \popuni{} & \popuni{} \\ \hline
+    Smanjenje u odnosu na Dekartov proizvod (\%)  & \popuni{} & \popuni{} \\ \hline
+    Vrijeme generisanja                           & \popuni{} & \popuni{} \\ \hline
+  \end{tabularx}
+\end{table}
+
+\popuni{Analiza: navesti primjere nepokrivenih parova i prekršenih
+ograničenja u AI matrici i objasniti zašto je do toga došlo.}
+
+\section{Automatizacija testova}
+
+Optimalni (PICT) testni set automatizovan je kao \emph{data-driven} test u
+alatu Playwright: svaki red fajla \path{src/pict_testovi.tsv} postaje
+jedan testni slučaj (program~\ref{lst:playwright}).
+
+\lstinputlisting[language=TypeScript,caption={Data-driven test (\texttt{src/testovi.spec.ts})},label={lst:playwright}]{src/testovi.spec.ts}
+
+\popuni{Opisati podešavanje okruženja (npr. zasebni projekti za browsere i
+rezolucije u datoteci \texttt{playwright.config.ts}).}
+
+\section{Dokazi o izvršenju}
+
+Kompletan kod, modeli, generisani testni setovi i logovi izvršavanja
+dostupni su u repozitoriju:
+\begin{center}
+  \url{\repourl}
+\end{center}
+
+% Otkomentarisati kada dodate screenshot u folder images/
+% \begin{figure}[!ht]
+%   \centering
+%   \includegraphics[width=0.9\textwidth]{playwright-report.png}
+%   \caption{Izvještaj Playwright izvršavanja}
+%   \label{fig:report}
+% \end{figure}
+
+\popuni{Ubaciti screenshotove izvršavanja (Playwright HTML izvještaj,
+izlaz PICT-a, izlaz verifikacijske skripte) i kratko ih prokomentarisati.
+Kompletan log verifikacije dat je u prilogu~\ref{pril:kod}.}
+
+\section{Pronađeni interakcijski defekti}
+
+\begin{longtable}{|p{1.6cm}|p{3.8cm}|p{6.4cm}|p{2.0cm}|}
+  \caption{Pronađeni interakcijski defekti}\label{tab:defekti}\\
+  \hline
+  \textbf{ID} & \textbf{Kombinacija} & \textbf{Opis defekta} & \textbf{Ozbiljnost} \\
+  \hline\hline
+  \endfirsthead
+  \hline
+  \textbf{ID} & \textbf{Kombinacija} & \textbf{Opis defekta} & \textbf{Ozbiljnost} \\
+  \hline\hline
+  \endhead
+  BUG-01 & \popuni{npr. Safari + 390×844} & \popuni{koraci, očekivano i stvarno ponašanje} & \popuni{Visoka} \\ \hline
+  BUG-02 & \popuni{} & \popuni{} & \popuni{} \\ \hline
+\end{longtable}
+
+\popuni{Ako defekti nisu pronađeni, navesti to i objasniti šta je
+testirano.}

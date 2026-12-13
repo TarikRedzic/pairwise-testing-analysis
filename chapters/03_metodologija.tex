@@ -1,0 +1,94 @@
+\chapter{Metodologija}
+
+Istraživanje je provedeno u tri faze:
+\begin{enumerate}
+  \item ručno modeliranje parametara sistema i poslovnih ograničenja,
+  \item generisanje pairwise testnog seta alatom PICT i, nezavisno, AI alatom,
+  \item verifikacija pokrivenosti obje matrice, automatizacija optimalnog seta
+        i analiza pronađenih defekata (poglavlje~\ref{ch:rezultati}).
+\end{enumerate}
+
+\section{Modeliranje parametara}
+
+Identifikovano je \popuni{N} nezavisnih parametara sistema, prikazanih u
+tabeli~\ref{tab:parametri}.
+
+% PRIMJER – zamijeniti vlastitim parametrima (6–8 parametara, 3–4 vrijednosti)
+\begin{table}[!ht]
+  \caption{Parametri sistema i njihove vrijednosti}
+  \label{tab:parametri}
+  \centering
+  \begin{tabularx}{\textwidth}{|c|p{3.4cm}|L|c|}
+    \hline
+    \textbf{\#} & \textbf{Parametar} & \textbf{Vrijednosti} & \textbf{Broj} \\
+    \hline\hline
+    P1 & Operativni sistem & Windows, macOS, Linux, Android    & 4 \\ \hline
+    P2 & Browser           & Chrome, Firefox, Safari, Edge     & 4 \\ \hline
+    P3 & Rezolucija        & 1920×1080, 1366×768, 390×844      & 3 \\ \hline
+    P4 & Jezik             & Bosanski, Engleski, Njemački      & 3 \\ \hline
+    P5 & Tip korisnika     & Gost, Registrovan, Premium, Admin & 4 \\ \hline
+    P6 & Način plaćanja    & Kartica, PayPal, Pouzećem         & 3 \\ \hline
+    P7 & Dostava           & Standardna, Ekspresna, Digitalno  & 3 \\ \hline
+  \end{tabularx}
+\end{table}
+
+\section{Poslovna ograničenja}
+
+Ograničenja koja isključuju nemoguće ili nevalidne kombinacije prikazana su
+u tabeli~\ref{tab:ogranicenja}.
+
+% PRIMJER – zamijeniti vlastitim ograničenjima (3–5 ograničenja)
+\begin{table}[!ht]
+  \caption{Poslovna ograničenja}
+  \label{tab:ogranicenja}
+  \centering
+  \begin{tabularx}{\textwidth}{|c|L|L|}
+    \hline
+    \textbf{\#} & \textbf{Ograničenje} & \textbf{Obrazloženje} \\
+    \hline\hline
+    C1 & Ako je OS = macOS, browser nije Edge & \popuni{obrazloženje} \\ \hline
+    C2 & Ako je browser = Safari, OS je macOS & \popuni{obrazloženje} \\ \hline
+    C3 & Ako je plaćanje = Pouzećem, dostava nije Digitalno & Digitalni proizvod se ne može platiti pri preuzimanju \\ \hline
+    C4 & Ako je korisnik = Gost, plaćanje nije PayPal & \popuni{obrazloženje} \\ \hline
+    C5 & Ako je OS = Android, rezolucija je 390×844 & \popuni{obrazloženje} \\ \hline
+  \end{tabularx}
+\end{table}
+
+Parametri i ograničenja zapisani su u ulaznom formatu alata PICT
+(program~\ref{lst:pictmodel}).
+
+\lstinputlisting[language=PICT,caption={PICT model (\texttt{src})},label={lst:pictmodel}]{src/model.txt}
+
+\section{Veličina prostora kombinacija}
+
+Ukupan broj svih mogućih kombinacija jednak je proizvodu broja vrijednosti
+svih parametara:
+\begin{equation}
+  N_{\text{ukupno}} = \prod_{i=1}^{k} |V_i|
+  = 4 \cdot 4 \cdot 3 \cdot 3 \cdot 4 \cdot 3 \cdot 3
+  = 5184,
+  \label{eq:dekart}
+\end{equation}
+gdje je $k$ broj parametara, a $|V_i|$ broj vrijednosti parametra $P_i$.
+Nakon primjene ograničenja ostaje \popuni{2610} validnih kombinacija, a broj
+validnih parova vrijednosti koje treba pokriti iznosi \popuni{238}.
+
+\section{Generisanje testnog seta alatom PICT}
+
+Pairwise testni set generisan je naredbom:
+
+\begin{lstlisting}[language=bash,numbers=none,caption={Pokretanje alata PICT}]
+pict src/model.txt /o:2 > src/pict_testovi.tsv
+\end{lstlisting}
+
+\section{Generisanje testnog seta AI alatom}
+
+Isti zadatak postavljen je alatu \popuni{naziv, model i datum}, bez
+korištenja PICT-a u pozadini. Tačan tekst upita prikazan je u
+programu~\ref{lst:prompt}, a odgovor AI alata sačuvan je u fajlu
+\path{src/ai_testovi.tsv} i dat u prilogu~\ref{pril:ai}.
+
+\lstinputlisting[numbers=none,caption={Upit postavljen AI alatu (\texttt{src/ai\_prompt.txt})},label={lst:prompt}]{src/ai_prompt.txt}
+
+\popuni{Navesti da li je bilo više pokušaja ili dodatnih upita (npr. „provjeri
+da li si pokrio sve parove”) i kako se rezultat mijenjao.}

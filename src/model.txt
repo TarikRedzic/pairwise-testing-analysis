@@ -1,0 +1,18 @@
+# PICT model - zamijeniti vlastitim parametrima i ogranicenjima
+# Pokretanje:  pict src/model.txt /o:2 > src/pict_testovi.tsv
+
+# Parametri
+OS:            Windows, macOS, Linux, Android
+Browser:       Chrome, Firefox, Safari, Edge
+Rezolucija:    1920x1080, 1366x768, 390x844
+Jezik:         Bosanski, Engleski, Njemacki
+TipKorisnika:  Gost, Registrovan, Premium, Admin
+Placanje:      Kartica, PayPal, Pouzecem
+Dostava:       Standardna, Ekspresna, Digitalno
+
+# Ogranicenja
+IF [OS] = "macOS"          THEN [Browser] <> "Edge";
+IF [Browser] = "Safari"    THEN [OS] = "macOS";
+IF [Placanje] = "Pouzecem" THEN [Dostava] <> "Digitalno";
+IF [TipKorisnika] = "Gost" THEN [Placanje] <> "PayPal";
+IF [OS] = "Android"        THEN [Rezolucija] = "390x844";

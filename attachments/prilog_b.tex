@@ -1,0 +1,12 @@
+\chapter{Verifikacijska skripta i log izvršavanja}
+\label{pril:kod}
+
+\lstinputlisting[language=Python,caption={Verifikacija pokrivenosti parova (\texttt{src/verifikacija.py})},label={lst:verifikacija}]{src/verifikacija.py}
+
+Izlaz skripte dobijen je naredbom:
+
+\begin{lstlisting}[language=bash,numbers=none,caption={Pokretanje verifikacije}]
+python src/verifikacija.py src/pict_testovi.tsv src/ai_testovi.tsv > results/verifikacija_log.txt
+\end{lstlisting}
+
+\lstinputlisting[numbers=none,caption={Log verifikacije (\texttt{results/verifikacija\_log.txt})},label={lst:log}]{results/verifikacija_log.txt}
