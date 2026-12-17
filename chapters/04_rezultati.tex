@@ -3,24 +3,60 @@
 
 \section{Generisani testni setovi}
 
-PICT je generisao \popuni{M} testnih slučajeva (tabela~\ref{tab:pict}), a AI
-alat \popuni{A} testnih slučajeva (prilog~\ref{pril:ai}).
+PICT je za model iz poglavlja~3 generisao 24 testna slučaja, prikazana u
+tabeli~\ref{tab:pict}. U odnosu na 20\,736 mogućih kombinacija to je
+smanjenje od 99,88\,\%: dovoljno je izvršiti svega 0,12\,\% kombinacija da bi
+svaki od 337 validnih parova vrijednosti bio pokriven bar jednom. Nijedan
+generisani test ne krši poslovna ograničenja, što je potvrđeno
+verifikacijskom skriptom (sekcija~4.2).
 
-% Ubaciti stvarni izlaz PICT-a; za dužu tabelu koristiti longtable
+Dobijeni broj testova je blizu teoretskog minimuma. Parametri cijena i
+sortiranje imaju po četiri vrijednosti i nisu povezani nijednim ograničenjem,
+pa svih $4 \cdot 4 = 16$ njihovih parova mora biti pokriveno, a svaki test
+pokriva tačno jedan od njih. Zato nijedan pairwise set za ovaj model ne može
+imati manje od 16 testova.
+
+AI alat je za isti zadatak generisao \popuni{A} testnih slučajeva. Kompletan
+AI set dat je u prilogu~\ref{pril:ai}.
+
 \begin{table}[!ht]
   \caption{Pairwise testni set generisan alatom PICT}
   \label{tab:pict}
   \centering
-  \small
-  \begin{tabular}{|c|c|c|c|c|c|c|c|}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{|c|l|l|l|l|l|c|l|l|}
     \hline
-    \textbf{TC} & \textbf{OS} & \textbf{Browser} & \textbf{Rezol.} &
-    \textbf{Jezik} & \textbf{Korisnik} & \textbf{Plaćanje} & \textbf{Dostava} \\
+    \textbf{TC} & \textbf{Kategorija} & \textbf{Brend} & \textbf{Cijena (KM)} &
+    \textbf{Stanje} & \textbf{Sortiranje} & \textbf{Valuta} & \textbf{Korisnik} & \textbf{Dostava} \\
     \hline\hline
-    1 & \popuni{} & \popuni{} & \popuni{} & \popuni{} & \popuni{} & \popuni{} & \popuni{} \\ \hline
-    2 & \popuni{} & \popuni{} & \popuni{} & \popuni{} & \popuni{} & \popuni{} & \popuni{} \\ \hline
-    3 & \popuni{} & \popuni{} & \popuni{} & \popuni{} & \popuni{} & \popuni{} & \popuni{} \\ \hline
+    TC01 & laptop & Apple & do 500 & novo & relevantnost & USD & premium & standardna \\ \hline
+    TC02 & laptop & Samsung & sve & polovno & cijena op. & EUR & registrovan & lično \\ \hline
+    TC03 & monitor & svi & 500--1500 & refurb. & cijena ras. & KM & registrovan & ekspresna \\ \hline
+    TC04 & tablet & svi & preko 1500 & novo & relevantnost & KM & gost & lično \\ \hline
+    TC05 & monitor & Lenovo & preko 1500 & polovno & ocjena & EUR & premium & standardna \\ \hline
+    TC06 & telefon & Lenovo & do 500 & refurb. & cijena ras. & EUR & gost & lično \\ \hline
+    TC07 & telefon & Apple & sve & novo & ocjena & USD & registrovan & ekspresna \\ \hline
+    TC08 & tablet & Samsung & sve & refurb. & cijena op. & USD & gost & standardna \\ \hline
+    TC09 & telefon & Samsung & 500--1500 & polovno & ocjena & KM & premium & lično \\ \hline
+    TC10 & tablet & Lenovo & 500--1500 & novo & cijena op. & KM & premium & ekspresna \\ \hline
+    TC11 & tablet & svi & do 500 & polovno & ocjena & EUR & registrovan & standardna \\ \hline
+    TC12 & telefon & Samsung & preko 1500 & refurb. & relevantnost & EUR & registrovan & ekspresna \\ \hline
+    TC13 & laptop & Apple & do 500 & refurb. & cijena op. & KM & premium & ekspresna \\ \hline
+    TC14 & monitor & Samsung & 500--1500 & novo & cijena op. & EUR & gost & lično \\ \hline
+    TC15 & laptop & Samsung & do 500 & polovno & cijena ras. & KM & gost & standardna \\ \hline
+    TC16 & telefon & svi & sve & polovno & relevantnost & KM & premium & standardna \\ \hline
+    TC17 & laptop & Apple & preko 1500 & polovno & ocjena & EUR & gost & lično \\ \hline
+    TC18 & tablet & Lenovo & preko 1500 & novo & cijena ras. & USD & premium & standardna \\ \hline
+    TC19 & laptop & Lenovo & 500--1500 & polovno & relevantnost & USD & registrovan & standardna \\ \hline
+    TC20 & telefon & svi & preko 1500 & refurb. & cijena op. & USD & premium & ekspresna \\ \hline
+    TC21 & laptop & svi & sve & refurb. & cijena ras. & KM & premium & ekspresna \\ \hline
+    TC22 & monitor & Lenovo & sve & novo & relevantnost & USD & registrovan & standardna \\ \hline
+    TC23 & tablet & Apple & 500--1500 & refurb. & cijena ras. & EUR & registrovan & standardna \\ \hline
+    TC24 & monitor & svi & do 500 & polovno & cijena op. & EUR & gost & lično \\ \hline
   \end{tabular}
+
+  
 \end{table}
 
 \section{Verifikacija pokrivenosti i poređenje}
@@ -31,7 +67,7 @@ koje parove pokriva svaka matrica i za svaki test provjerava ograničenja.
 Testovi koji krše ograničenja ne računaju se u pokrivenost. Rezultati su
 prikazani u tabeli~\ref{tab:poredjenje}.
 
-\begin{table}[!ht]
+\begin{table}[H]
   \caption{Poređenje PICT i AI generisanog testnog seta}
   \label{tab:poredjenje}
   \centering
@@ -39,15 +75,21 @@ prikazani u tabeli~\ref{tab:poredjenje}.
     \hline
     \textbf{Metrika} & \textbf{PICT} & \textbf{AI (\popuni{alat})} \\
     \hline\hline
-    Broj testnih slučajeva                        & \popuni{} & \popuni{} \\ \hline
+    Broj testnih slučajeva                        & 24 & \popuni{} \\ \hline
     Testova viška u odnosu na PICT                & --        & \popuni{} \\ \hline
-    Pokriveni validni parovi (od \popuni{238})    & \popuni{} & \popuni{} \\ \hline
-    Pokrivenost parova (\%)                       & \popuni{} & \popuni{} \\ \hline
-    Testovi koji krše ograničenja                 & \popuni{} & \popuni{} \\ \hline
-    Smanjenje u odnosu na Dekartov proizvod (\%)  & \popuni{} & \popuni{} \\ \hline
-    Vrijeme generisanja                           & \popuni{} & \popuni{} \\ \hline
+    Pokriveni validni parovi (od 337)    & 337 & \popuni{} \\ \hline
+    Pokrivenost parova (\%)                       & 100,00 & \popuni{} \\ \hline
+    Testovi koji krše ograničenja                 & 0 & \popuni{} \\ \hline
+    Smanjenje u odnosu na Dekartov proizvod (\%)  & 99,88 & \popuni{} \\ \hline
+    Vrijeme generisanja                           & $<$ 0,01~s & \popuni{} \\ \hline
   \end{tabularx}
+
+  \vspace{0.15cm}
+  {\raggedright\footnotesize
+  $^{*}$NAPOMENA: Broj testova koji krše ograničenja nije vidljiv na slici~\ref{fig:pict}, 
+iz razloga što ih nema. U slučaju da ih je bilo, tekst bi bio ispisan za svaki od njih.\par}
 \end{table}
+
 
 \popuni{Analiza: navesti primjere nepokrivenih parova i prekršenih
 ograničenja u AI matrici i objasniti zašto je do toga došlo.}
@@ -58,7 +100,15 @@ Optimalni (PICT) testni set automatizovan je kao \emph{data-driven} test u
 alatu Playwright: svaki red fajla \path{src/pict_testovi.tsv} postaje
 jedan testni slučaj (program~\ref{lst:playwright}).
 
-\lstinputlisting[language=TypeScript,caption={Data-driven test (\texttt{src/testovi.spec.ts})},label={lst:playwright}]{src/testovi.spec.ts}
+Za svaki red testnog seta test otvara aplikaciju, postavlja svih osam
+parametara na vrijednosti iz tog reda i klikće dugme \emph{Primijeni}.
+Zatim provjerava tri stvari: da se za validnu kombinaciju ne prikazuje
+poruka o grešci, da su prikazani tačno oni proizvodi koje propisuje
+specifikacija i to ispravnim redoslijedom, te da je cijena dostave
+ispravna. Očekivani rezultat (\emph{oracle}) računa se nezavisno od
+aplikacije, iz kataloga proizvoda i pravila iz specifikacije. Kompletan kod
+testova dat je u prilogu~\ref{pril:playwright}
+(program~\ref{lst:playwright}).
 
 \popuni{Opisati podešavanje okruženja (npr. zasebni projekti za browsere i
 rezolucije u datoteci \texttt{playwright.config.ts}).}
@@ -70,6 +120,13 @@ dostupni su u repozitoriju:
 \begin{center}
   \url{\repourl}
 \end{center}
+
+\begin{figure}[!ht]
+\centering
+  \includegraphics[width=0.9\textwidth]{screenshot_pict.png}
+  \caption{Prikaz rezultata nakon pokretanja PICT-a}
+  \label{fig:pict}
+\end{figure}
 
 % Otkomentarisati kada dodate screenshot u folder images/
 % \begin{figure}[!ht]

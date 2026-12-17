@@ -7,6 +7,41 @@ filtriranja/pretrage ili koje konfiguracije okruženja (OS, browser,
 rezolucija, jezik, tip korisnika, način plaćanja) se testiraju i zašto je
 sistem pogodan za kombinatorno testiranje.}
 
+Za SUT (System Under Test) korištena je web
+aplikacija \textbf{TechFilter.ba} koja predstavlja internet shop računarske i
+mobilne tehnike i ona je mockup za potrebe ovog istraživanja
+(slika~\ref{fig:sut}). Aplikacija je statička web stranica
+(HTML, CSS i JavaScript) koja se u potpunosti izvršava u pregledniku, bez
+serverskog dijela i baze podataka. Zbog toga se može pokrenuti lokalno i
+testirati bez ikakvih ograničenja.
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=1\textwidth]{izgled_testiranog_sistema.png}
+  \caption{Izgled testiranog sistema}
+  \label{fig:sut}
+\end{figure}
+
+Katalog sadrži 198 proizvoda iz četiri kategorije. Proizvodi su generisani
+deterministički, tako da za svaku kombinaciju kategorije, brenda, stanja i
+cjenovnog ranga postoje najmanje dva proizvoda. Time je osigurano da svaka
+validna kombinacija filtera daje neprazan rezultat i da su rezultati testova
+ponovljivi.
+
+Korisnik u lijevom dijelu stranice bira vrijednosti osam parametara,
+podijeljenih u dvije grupe: \emph{filtere proizvoda} (kategorija, brend,
+cjenovni rang, stanje i način sortiranja) i \emph{opcije narudžbe} (valuta,
+tip korisnika i način dostave). Sve vrijednosti parametara date su u
+tabeli~\ref{tab:parametri}. Nakon klika na dugme \emph{Primijeni} aplikacija
+prikazuje tabelu proizvoda koji zadovoljavaju izabrane kriterije, sortiranu
+po izabranom kriteriju i sa cijenama preračunatim u izabranu valutu. Uz to
+prikazuje i cijenu dostave, koja zavisi od tipa korisnika i načina dostave.
+
+Aplikacija provodi i pet poslovnih pravila koja zabranjuju određene
+kombinacije. Na primjer, ekspresna dostava nije dostupna gostima niti za
+polovne proizvode. Za nevalidnu kombinaciju se umjesto rezultata prikazuje
+poruka o grešci. Pravila su detaljno opisana u
+sekciji~\ref{sec:ogranicenja}.
+
 % Otkomentarisati kada dodate snimak ekrana u folder images/
 % \begin{figure}[!ht]
 %   \centering
@@ -22,17 +57,17 @@ besplatni.
 
 \begin{table}[!ht]
   \caption{Korišteni alati}
-  \label{tab:alati}
+  \label{tab:alati} 
   \centering
   \begin{tabularx}{\textwidth}{|p{3.6cm}|p{2.4cm}|L|}
     \hline
     \textbf{Alat} & \textbf{Verzija} & \textbf{Namjena u radu} \\
     \hline\hline
-    Microsoft PICT \cite{PICT} & \popuni{3.7.4} & Generisanje pairwise testnog seta uz ograničenja \\
+    Microsoft PICT \cite{PICT} & 3.7.4 & Generisanje pairwise testnog seta uz ograničenja \\
     \hline
     \popuni{ChatGPT / Claude / Copilot} & \popuni{model, datum} & Generisanje pairwise matrice bez algoritamskog generatora \\
     \hline
-    Python & \popuni{3.x} & Verifikacija pokrivenosti parova i ograničenja \\
+    Python & 3.12.7 & Verifikacija pokrivenosti parova i ograničenja \\
     \hline
     Playwright \cite{Playwright} & \popuni{1.x} & Data-driven automatizacija testova nad SUT-om \\
     \hline

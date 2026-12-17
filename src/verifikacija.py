@@ -1,32 +1,30 @@
 """Provjera pokrivenosti parova i poštovanja ograničenja.
 
-Upotreba:  python src/verifikacija.py src/pict_testovi.tsv src/ai_testovi.tsv
+Upotreba:  python -X utf8 src/verifikacija.py src/pict_testovi.tsv src/ai_testovi.tsv
 Ulaz: TSV fajl sa zaglavljem (format koji daje PICT).
 """
 import csv
 import sys
 from itertools import combinations, product
 
-# Parametri – moraju odgovarati fajlu model.txt
 PARAMS = {
-    "OS": ["Windows", "macOS", "Linux", "Android"],
-    "Browser": ["Chrome", "Firefox", "Safari", "Edge"],
-    "Rezolucija": ["1920x1080", "1366x768", "390x844"],
-    "Jezik": ["Bosanski", "Engleski", "Njemacki"],
-    "TipKorisnika": ["Gost", "Registrovan", "Premium", "Admin"],
-    "Placanje": ["Kartica", "PayPal", "Pouzecem"],
-    "Dostava": ["Standardna", "Ekspresna", "Digitalno"],
+    "Kategorija": ["Laptop", "Telefon", "Tablet", "Monitor"],
+    "Brend": ["Svi", "Apple", "Samsung", "Lenovo"],
+    "Cijena": ["Sve", "Do500", "Od500do1500", "Preko1500"],
+    "Stanje": ["Novo", "Polovno", "Refurbished"],
+    "Sortiranje": ["Relevantnost", "CijenaRastuce", "CijenaOpadajuce", "Ocjena"],
+    "Valuta": ["BAM", "EUR", "USD"],
+    "Korisnik": ["Gost", "Registrovan", "Premium"],
+    "Dostava": ["Standardna", "Ekspresna", "Licno"],
 }
 
-# Ograničenja – (oznaka, funkcija koja vraća True ako je test PREKRŠI)
 OGRANICENJA = [
-    ("C1", lambda t: t["OS"] == "macOS" and t["Browser"] == "Edge"),
-    ("C2", lambda t: t["Browser"] == "Safari" and t["OS"] != "macOS"),
-    ("C3", lambda t: t["Placanje"] == "Pouzecem" and t["Dostava"] == "Digitalno"),
-    ("C4", lambda t: t["TipKorisnika"] == "Gost" and t["Placanje"] == "PayPal"),
-    ("C5", lambda t: t["OS"] == "Android" and t["Rezolucija"] != "390x844"),
+    ("C1", lambda t: t["Stanje"] == "Polovno" and t["Dostava"] == "Ekspresna"),
+    ("C2", lambda t: t["Korisnik"] == "Gost" and t["Dostava"] == "Ekspresna"),
+    ("C3", lambda t: t["Kategorija"] == "Monitor" and t["Brend"] == "Apple"),
+    ("C4", lambda t: t["Stanje"] == "Refurbished" and t["Sortiranje"] == "Ocjena"),
+    ("C5", lambda t: t["Valuta"] == "USD" and t["Dostava"] == "Licno"),
 ]
-
 
 def prekrsena(t):
     return [oznaka for oznaka, krsi in OGRANICENJA if krsi(t)]
@@ -57,14 +55,19 @@ def analiziraj(putanja, svi):
     print(f"\n=== {putanja} ===")
     print(f"Broj testova: {len(testovi)}")
     for i, t in enumerate(testovi, 1):
+        nepoznato = [k for k in PARAMS if t.get(k) not in PARAMS[k]]
+        if nepoznato:
+            print(f"  TC{i} ima nepostojeću vrijednost za: {', '.join(nepoznato)}")
+            continue
         krsi = prekrsena(t)
         if krsi:
             print(f"  TC{i} krši ograničenja: {', '.join(krsi)}")
         else:
-            pokriveno |= parovi_testa(t)  # nevalidan test se ne računa
+            pokriveno |= parovi_testa(t)  
     nepokriveni = svi - pokriveno
-    print(f"Pokriveni validni parovi: {len(svi) - len(nepokriveni)} / {len(svi)}"
-          f" ({(len(svi) - len(nepokriveni)) / len(svi) * 100:.2f} %)")
+    pokriveno_n = len(svi) - len(nepokriveni)
+    print(f"Pokriveni validni parovi: {pokriveno_n} / {len(svi)}"
+          f" ({pokriveno_n / len(svi) * 100:.2f} %)")
     for a, va, b, vb in sorted(nepokriveni):
         print(f"  nepokriven par: {a}={va}, {b}={vb}")
     return len(testovi)
@@ -78,4 +81,4 @@ if __name__ == "__main__":
         try:
             analiziraj(putanja, svi)
         except FileNotFoundError:
-            print(f"\nFajl {putanja} ne postoji – preskačem.")
+            print(f"\nFajl {putanja} ne postoji - preskačem.")

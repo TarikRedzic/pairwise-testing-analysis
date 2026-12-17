@@ -16,18 +16,18 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%% PODACI O RADU – IZMIJENITI %%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\newcommand{\odsjek}{Odsjek za \popuni{računarstvo i informatiku}}
-\newcommand{\predmet}{\popuni{Naziv predmeta}}
+\newcommand{\odsjek}{Odsjek za računarstvo i informatiku}
+\newcommand{\predmet}{Verifikacija i validacija softvera}
 \newcommand{\naslovrada}{Kombinatorno testiranje: Pairwise (All-Pairs) testiranje konfiguracija uz alate PICT i AI optimizaciju}
 \newcommand{\naslovkratko}{Pairwise testiranje konfiguracija}
 \newcommand{\clanovi}{%
-  \popuni{Ime Prezime} (\popuni{broj indeksa})\\
-  \popuni{Ime Prezime} (\popuni{broj indeksa})\\
-  \popuni{Ime Prezime} (\popuni{broj indeksa})}
-\newcommand{\autorikratko}{\popuni{Prezime1, Prezime2, Prezime3}}
-\newcommand{\nastavnik}{\popuni{Titula Ime Prezime}}
-\newcommand{\datumpredaje}{januar 2027.}
-\newcommand{\repourl}{https://github.com/KORISNIK/pairwise-testing-analysis}
+  Tarik Redžić, 20072\\[0.15cm]
+  Eldar Mandžić, 19569\\[0.15cm]
+  Bakir Mašović, 19927}
+\newcommand{\autorikratko}{T. Redžić, E. Mandžić, B. Mašović}
+\newcommand{\nastavnik}{Red. prof. dr. Dženana Đonko}
+\newcommand{\datumpredaje}{decembar 2026.}
+\newcommand{\repourl}{https://github.com/TarikRedzic/pairwise-testing-analysis}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%% POSTAVKE (ETF PREDLOŽAK) %%%%%%%%%%%%%%%%%%%%
@@ -133,7 +133,7 @@
 % Tabele u stilu ETF predloška: mreža linija, prošireni redovi
 \renewcommand{\arraystretch}{1.3}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
-
+\usepackage{float}
 \usepackage[unicode,hidelinks]{hyperref}
 \usepackage{xurl}
 
@@ -159,9 +159,10 @@
 \textsc{\large Tema 6}\\[1.5cm]
 
 \textbf{\Large Članovi grupe:}\\[0.2cm]
-{\large \clanovi}\\[1cm]
+{\large \clanovi\par}
+\vspace{1cm}
 \textbf{\Large Predmetni nastavnik:}\\[0.2cm]
-{\large \nastavnik}
+{\large \nastavnik\par}
 \vfill
 
 {\large Sarajevo, \datumpredaje}
@@ -202,7 +203,7 @@
 \include{chapters/01_uvod}
 \include{chapters/02_sut_i_alati}
 \include{chapters/03_metodologija}
-\include{chapters/04_results}
+\include{chapters/04_rezultati}
 \include{chapters/05_kriticki_osvrt}
 \include{chapters/06_zakljucak}
 
@@ -210,8 +211,8 @@
 \begin{appendices}
 \include{attachments/prilog_a}
 \include{attachments/prilog_b}
+\include{attachments/prilog_c}
 \end{appendices}
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \backmatter
 

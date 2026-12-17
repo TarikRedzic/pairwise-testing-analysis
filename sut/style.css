@@ -1,0 +1,204 @@
+/* TechFilter.ba – izgled u stilu web shopa iz 2004. godine */
+
+body {
+  margin: 0;
+  padding: 10px 0;
+  background: #d4d8e0;
+  font-family: Verdana, Tahoma, Arial, sans-serif;
+  font-size: 11px;
+  color: #000;
+}
+
+/* U quirks režimu tabele ne nasljeđuju font, pa ga postavljamo eksplicitno */
+table, td, th, select, button, label, h1 {
+  font-family: Verdana, Tahoma, Arial, sans-serif;
+  font-size: 11px;
+}
+
+a { color: #0033cc; }
+a:visited { color: #663399; }
+a:hover { color: #cc0000; }
+
+.okvir {
+  width: 780px;
+  background: #ffffff;
+  border: 1px solid #7a8599;
+}
+
+/* Zaglavlje */
+.zaglavlje {
+  background: #1c3f94;
+  background: linear-gradient(to bottom, #3a64c8 0%, #1c3f94 100%);
+  padding: 12px 14px;
+  border-bottom: 3px solid #f2a900;
+}
+.zaglavlje .logo {
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 28px;
+  font-style: italic;
+  color: #ffffff;
+  letter-spacing: -1px;
+  text-shadow: 2px 2px 0 #0d2260;
+}
+.logo span { color: #ffcc00; }
+.slogan { color: #cfdcff; font-size: 11px; font-weight: bold; margin-top: 2px; }
+.gornji-linkovi { color: #cfdcff; font-size: 10px !important; }
+.gornji-linkovi a { color: #ffffff; }
+
+/* Navigacija */
+.navigacija {
+  font-size: 12px;
+  background: #e6e9f0;
+  background: linear-gradient(to bottom, #f4f5f8 0%, #d9dde6 100%);
+  border-bottom: 1px solid #a3abbd;
+  padding: 5px 10px;
+  font-weight: bold;
+  text-align: center;
+}
+.navigacija a { color: #1c3f94; text-decoration: none; padding: 0 3px; }
+.navigacija a:hover { text-decoration: underline; color: #cc0000; }
+
+.obavjestenje {
+  background: #fff8cc;
+  border-bottom: 1px solid #e0cf73;
+  color: #8a1c00;
+  font-weight: bold;
+  padding: 3px 0;
+}
+
+/* Lijeva kolona */
+.lijevo {
+  width: 190px;
+  background: #eef1f7;
+  border-right: 1px solid #a3abbd;
+  padding: 8px;
+}
+.kutija {
+  border: 1px solid #7a8599;
+  background: #ffffff;
+  margin-bottom: 8px;
+}
+.kutija-naslov {
+  background: #5b79c2;
+  background: linear-gradient(to bottom, #7d98d6 0%, #3f5fab 100%);
+  color: #ffffff;
+  font-weight: bold;
+  padding: 3px 5px;
+  border-bottom: 1px solid #2c4685;
+}
+.kutija-sadrzaj { padding: 5px 6px 7px; }
+.kutija-sadrzaj label { display: block; font-weight: bold; margin: 5px 0 1px; }
+.kutija-sadrzaj select {
+  width: 100%;
+  font-family: Verdana, Tahoma, sans-serif;
+  font-size: 11px;
+  border: 1px solid #7f9db9;
+  background: #ffffff;
+}
+.dugme-red { text-align: right; margin-top: 8px; }
+.kutija-sadrzaj button {
+  font-family: Verdana, Tahoma, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 2px 10px;
+  background: #ece9d8;
+  border: 2px outset #ffffff;
+  border-right-color: #716f64;
+  border-bottom-color: #716f64;
+  cursor: pointer;
+}
+.kutija-sadrzaj button:active { border-style: inset; }
+.novosti { line-height: 1.6; }
+.brojac {
+  text-align: center;
+  font-size: 10px !important;
+  color: #555;
+  margin-top: 6px;
+}
+.brojac span {
+  display: inline-block;
+  font-size: 12px !important;
+  margin-top: 2px;
+  background: #000;
+  color: #33ff33;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 1px 4px;
+  border: 2px inset #999;
+}
+
+/* Glavni dio */
+.glavno { padding: 10px 12px; }
+.glavno h1 {
+  font-family: Arial, sans-serif;
+  font-size: 16px !important;
+  color: #1c3f94;
+  border-bottom: 2px solid #f2a900;
+  padding-bottom: 3px;
+  margin: 0 0 8px;
+}
+.info-traka {
+  background: #eef1f7;
+  border: 1px solid #c3cada;
+  margin-bottom: 8px;
+}
+
+.greska {
+  background: #ffffcc;
+  border: 1px solid #cc0000;
+  color: #cc0000;
+  font-weight: bold;
+  padding: 6px 8px;
+  margin-bottom: 8px;
+}
+.greska div:before { content: "\00BB  "; }
+
+/* Tabela proizvoda */
+.proizvodi {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #7a8599;
+}
+.proizvodi th {
+  background: #ccd6f0;
+  border: 1px solid #7a8599;
+  padding: 3px 4px;
+  text-align: left;
+  font-size: 11px;
+}
+.proizvodi td {
+  border: 1px solid #c3cada;
+  padding: 3px 4px;
+}
+.proizvodi tr.par td { background: #f2f5fc; }
+.proizvodi tr:hover td { background: #fff8cc; }
+.proizvodi .cijena { text-align: right; font-weight: bold; color: #b30000; white-space: nowrap; }
+.proizvodi .sifra { color: #666; }
+.proizvodi .novo { color: #007a00; font-weight: bold; }
+.proizvodi .polovno { color: #996600; font-weight: bold; }
+.proizvodi .Refurbished { color: #6633cc; font-weight: bold; }
+.proizvodi .bez-ocjene { color: #999; }
+
+/* Podnožje */
+.podnozje {
+  font-size: 10px !important;
+  background: #e6e9f0;
+  border-top: 1px solid #a3abbd;
+  text-align: center;
+  font-size: 10px;
+  color: #555;
+  padding: 8px;
+  line-height: 1.6;
+}
+.znacka {
+  display: inline-block;
+  border: 1px solid #555;
+  background: #ffffff;
+  color: #1c3f94;
+  font-weight: bold;
+  font-size: 9px;
+  padding: 0 4px;
+  margin: 2px 1px 0;
+}
+.verzija { color: #999; margin-left: 6px; }

@@ -1,18 +1,17 @@
-# PICT model - zamijeniti vlastitim parametrima i ogranicenjima
-# Pokretanje:  pict src/model.txt /o:2 > src/pict_testovi.tsv
+# PICT model - TechFilter shop (sut/)
+# Pokretanje (u cmd-u):  pict.exe src\model.txt /o:2 > src\pict_testovi.tsv
 
-# Parametri
-OS:            Windows, macOS, Linux, Android
-Browser:       Chrome, Firefox, Safari, Edge
-Rezolucija:    1920x1080, 1366x768, 390x844
-Jezik:         Bosanski, Engleski, Njemacki
-TipKorisnika:  Gost, Registrovan, Premium, Admin
-Placanje:      Kartica, PayPal, Pouzecem
-Dostava:       Standardna, Ekspresna, Digitalno
+Kategorija:  Laptop, Telefon, Tablet, Monitor
+Brend:       Svi, Apple, Samsung, Lenovo
+Cijena:      Sve, Do500, Od500do1500, Preko1500
+Stanje:      Novo, Polovno, Refurbished
+Sortiranje:  Relevantnost, CijenaRastuce, CijenaOpadajuce, Ocjena
+Valuta:      BAM, EUR, USD
+Korisnik:    Gost, Registrovan, Premium
+Dostava:     Standardna, Ekspresna, Licno
 
-# Ogranicenja
-IF [OS] = "macOS"          THEN [Browser] <> "Edge";
-IF [Browser] = "Safari"    THEN [OS] = "macOS";
-IF [Placanje] = "Pouzecem" THEN [Dostava] <> "Digitalno";
-IF [TipKorisnika] = "Gost" THEN [Placanje] <> "PayPal";
-IF [OS] = "Android"        THEN [Rezolucija] = "390x844";
+IF [Stanje] = "Polovno"     THEN [Dostava] <> "Ekspresna";
+IF [Korisnik] = "Gost"      THEN [Dostava] <> "Ekspresna";
+IF [Kategorija] = "Monitor" THEN [Brend] <> "Apple";
+IF [Stanje] = "Refurbished" THEN [Sortiranje] <> "Ocjena";
+IF [Valuta] = "USD"         THEN [Dostava] <> "Licno";

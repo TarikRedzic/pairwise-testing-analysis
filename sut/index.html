@@ -1,0 +1,171 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="bs">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>TechFilter.ba - Vaš online shop za tehniku!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<table class="okvir" cellspacing="0" cellpadding="0" align="center">
+  <!-- ZAGLAVLJE -->
+  <tr>
+    <td colspan="2" class="zaglavlje">
+      <table width="100%" cellspacing="0" cellpadding="0">
+        <tr>
+          <td>
+            <div class="logo">Tech<span>Filter</span>.ba</div>
+            <div class="slogan">Vaš online shop za tehniku!</div>
+          </td>
+          <td align="right" valign="top" class="gornji-linkovi">
+            <a href="#">Prijava</a> | <a href="#">Registracija</a> | <a href="#">Korpa (0)</a>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+  <!-- NAVIGACIJA -->
+  <tr>
+    <td colspan="2" class="navigacija">
+      <a href="#">Početna</a> |
+      <a href="#">Laptopi</a> |
+      <a href="#">Telefoni</a> |
+      <a href="#">Tableti</a> |
+      <a href="#">Monitori</a> |
+      <a href="#">Akcije</a> |
+      <a href="#">O nama</a> |
+      <a href="#">Kontakt</a>
+    </td>
+  </tr>
+
+  <tr>
+    <td colspan="2" class="obavjestenje">
+      <marquee scrollamount="3">*** AKCIJA: Premium članovi imaju besplatnu standardnu dostavu! *** Novi Samsung i Lenovo modeli stigli na stanje! *** Plaćanje u KM, EUR i USD ***</marquee>
+    </td>
+  </tr>
+
+  <tr>
+    <!-- LIJEVA KOLONA -->
+    <td class="lijevo" valign="top">
+
+      <div class="kutija">
+        <div class="kutija-naslov">» Pretraga proizvoda</div>
+        <div class="kutija-sadrzaj">
+
+          <label for="kategorija">Kategorija:</label>
+          <select id="kategorija" data-testid="kategorija">
+            <option value="Laptop">Laptopi</option>
+            <option value="Telefon">Telefoni</option>
+            <option value="Tablet">Tableti</option>
+            <option value="Monitor">Monitori</option>
+          </select>
+
+          <label for="brend">Proizvođač:</label>
+          <select id="brend" data-testid="brend">
+            <option value="Svi">-- Svi --</option>
+            <option value="Apple">Apple</option>
+            <option value="Samsung">Samsung</option>
+            <option value="Lenovo">Lenovo</option>
+          </select>
+
+          <label for="cijena">Cijena (KM):</label>
+          <select id="cijena" data-testid="cijena">
+            <option value="Sve">-- Sve cijene --</option>
+            <option value="Do500">do 500 KM</option>
+            <option value="Od500do1500">500 - 1500 KM</option>
+            <option value="Preko1500">preko 1500 KM</option>
+          </select>
+
+          <label for="stanje">Stanje:</label>
+          <select id="stanje" data-testid="stanje">
+            <option value="Novo">Novo</option>
+            <option value="Polovno">Polovno</option>
+            <option value="Refurbished">Refurbished</option>
+          </select>
+
+          <label for="sortiranje">Poredaj po:</label>
+          <select id="sortiranje" data-testid="sortiranje">
+            <option value="Relevantnost">Relevantnosti</option>
+            <option value="CijenaRastuce">Cijeni (rastuće)</option>
+            <option value="CijenaOpadajuce">Cijeni (opadajuće)</option>
+            <option value="Ocjena">Ocjeni kupaca</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="kutija">
+        <div class="kutija-naslov">» Opcije narudžbe</div>
+        <div class="kutija-sadrzaj">
+          <label for="valuta">Valuta:</label>
+          <select id="valuta" data-testid="valuta">
+            <option value="BAM">KM</option>
+            <option value="EUR">EUR</option>
+            <option value="USD">USD</option>
+          </select>
+
+          <label for="korisnik">Kupujem kao:</label>
+          <select id="korisnik" data-testid="korisnik">
+            <option value="Gost">Gost</option>
+            <option value="Registrovan">Registrovani korisnik</option>
+            <option value="Premium">Premium član</option>
+          </select>
+
+          <label for="dostava">Dostava:</label>
+          <select id="dostava" data-testid="dostava">
+            <option value="Standardna">Standardna (3-5 dana)</option>
+            <option value="Ekspresna">Ekspresna (24h)</option>
+            <option value="Licno">Lično preuzimanje</option>
+          </select>
+
+          <div class="dugme-red">
+            <button id="primijeni" data-testid="primijeni" type="button">Primijeni &raquo;</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kutija">
+        <div class="kutija-naslov">» Novosti</div>
+        <div class="kutija-sadrzaj novosti">
+          <b>15.12.</b> Stigli novi Galaxy Tab modeli!<br>
+          <b>01.12.</b> Otvorena Refurbished sekcija.<br>
+          <b>20.11.</b> Uvedeno plaćanje u EUR i USD.
+        </div>
+      </div>
+
+      <div class="brojac">
+        Posjetilac br.<br>
+        <span>0 0 4 2 1 7</span>
+      </div>
+    </td>
+
+    <!-- GLAVNI DIO -->
+    <td class="glavno" valign="top">
+      <h1>Rezultati pretrage</h1>
+
+      <table class="info-traka" width="100%" cellspacing="0" cellpadding="3">
+        <tr>
+          <td><span id="rezultat-broj" data-testid="rezultat-broj"></span></td>
+          <td align="right">Cijena dostave: <b id="dostava-cijena" data-testid="dostava-cijena">-</b></td>
+        </tr>
+      </table>
+
+      <div id="greska" data-testid="greska" class="greska" role="alert" hidden></div>
+      <div id="proizvodi" data-testid="proizvodi"></div>
+    </td>
+  </tr>
+
+  <!-- PODNOŽJE -->
+  <tr>
+    <td colspan="2" class="podnozje">
+      &copy; 2004 TechFilter d.o.o. Sarajevo. Sva prava zadržana. |
+      <a href="#">Uslovi kupovine</a> | <a href="#">Kontakt</a><br>
+      <span class="verzija" id="verzija"></span>
+    </td>
+  </tr>
+</table>
+
+<script src="catalog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

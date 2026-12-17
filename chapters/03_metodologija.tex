@@ -2,7 +2,7 @@
 
 Istraživanje je provedeno u tri faze:
 \begin{enumerate}
-  \item ručno modeliranje parametara sistema i poslovnih ograničenja,
+  \item modeliranje parametara sistema i poslovnih ograničenja \cite{Medium},
   \item generisanje pairwise testnog seta alatom PICT i, nezavisno, AI alatom,
   \item verifikacija pokrivenosti obje matrice, automatizacija optimalnog seta
         i analiza pronađenih defekata (poglavlje~\ref{ch:rezultati}).
@@ -10,34 +10,43 @@ Istraživanje je provedeno u tri faze:
 
 \section{Modeliranje parametara}
 
-Identifikovano je \popuni{N} nezavisnih parametara sistema, prikazanih u
-tabeli~\ref{tab:parametri}.
+Na osnovu analize korisničkog interfejsa identifikovano je osam nezavisnih
+parametara sistema, prikazanih u tabeli~\ref{tab:parametri}. Budući da su svi
+parametri diskretni izbori iz padajućih menija, za svaki parametar uzete su
+sve vrijednosti koje interfejs nudi. U PICT modelu
+vrijednosti su zapisane bez razmaka i dijakritičkih znakova (npr.
+\texttt{Od500do1500}, \texttt{Licno}), u istom obliku kao u izvornom kodu
+aplikacije, iako se teoretsko mogu upotrijebiti \textit{utf-8} simboli.
 
-% PRIMJER – zamijeniti vlastitim parametrima (6–8 parametara, 3–4 vrijednosti)
 \begin{table}[!ht]
   \caption{Parametri sistema i njihove vrijednosti}
   \label{tab:parametri}
   \centering
-  \begin{tabularx}{\textwidth}{|c|p{3.4cm}|L|c|}
+  \begin{tabularx}{\textwidth}{|c|p{3cm}|L|c|}
     \hline
-    \textbf{\#} & \textbf{Parametar} & \textbf{Vrijednosti} & \textbf{Broj} \\
+    \textbf{\#} & \textbf{Parametar} & \textbf{Vrijednosti}  \\
     \hline\hline
-    P1 & Operativni sistem & Windows, macOS, Linux, Android    & 4 \\ \hline
-    P2 & Browser           & Chrome, Firefox, Safari, Edge     & 4 \\ \hline
-    P3 & Rezolucija        & 1920×1080, 1366×768, 390×844      & 3 \\ \hline
-    P4 & Jezik             & Bosanski, Engleski, Njemački      & 3 \\ \hline
-    P5 & Tip korisnika     & Gost, Registrovan, Premium, Admin & 4 \\ \hline
-    P6 & Način plaćanja    & Kartica, PayPal, Pouzećem         & 3 \\ \hline
-    P7 & Dostava           & Standardna, Ekspresna, Digitalno  & 3 \\ \hline
+    \multicolumn{3}{|l|}{\textit{Filteri proizvoda}} \\ \hline
+    P1 & Kategorija    & laptop, telefon, tablet, monitor                           \\ \hline
+    P2 & Brend         & svi, Apple, Samsung, Lenovo                                \\ \hline
+    P3 & Cijena        & sve, do 500~KM, 500--1500~KM, preko 1500~KM                \\ \hline
+    P4 & Stanje        & novo, polovno, refurbished                                \\ \hline
+    P5 & Sortiranje    & relevantnost, cijena rastuće, cijena opadajuće, ocjena     \\ \hline
+    \multicolumn{3}{|l|}{\textit{Opcije narudžbe}} \\ \hline
+    P6 & Valuta        & KM, EUR, USD                                               \\ \hline
+    P7 & Tip korisnika & gost, registrovani korisnik, premium član                 \\ \hline
+    P8 & Dostava       & standardna, ekspresna, lično preuzimanje                   \\ \hline
   \end{tabularx}
 \end{table}
 
 \section{Poslovna ograničenja}
+\label{sec:ogranicenja}
 
-Ograničenja koja isključuju nemoguće ili nevalidne kombinacije prikazana su
-u tabeli~\ref{tab:ogranicenja}.
+Aplikacija provodi pet poslovnih pravila koja isključuju nemoguće ili
+nevalidne kombinacije (tabela~\ref{tab:ogranicenja}). Svako pravilo je
+ručno provjereno u aplikaciji: za zabranjenu kombinaciju sistem umjesto
+rezultata prikazuje poruku o grešci.
 
-% PRIMJER – zamijeniti vlastitim ograničenjima (3–5 ograničenja)
 \begin{table}[!ht]
   \caption{Poslovna ograničenja}
   \label{tab:ogranicenja}
@@ -46,32 +55,36 @@ u tabeli~\ref{tab:ogranicenja}.
     \hline
     \textbf{\#} & \textbf{Ograničenje} & \textbf{Obrazloženje} \\
     \hline\hline
-    C1 & Ako je OS = macOS, browser nije Edge & \popuni{obrazloženje} \\ \hline
-    C2 & Ako je browser = Safari, OS je macOS & \popuni{obrazloženje} \\ \hline
-    C3 & Ako je plaćanje = Pouzećem, dostava nije Digitalno & Digitalni proizvod se ne može platiti pri preuzimanju \\ \hline
-    C4 & Ako je korisnik = Gost, plaćanje nije PayPal & \popuni{obrazloženje} \\ \hline
-    C5 & Ako je OS = Android, rezolucija je 390×844 & \popuni{obrazloženje} \\ \hline
+    C1 & Ako je stanje = polovno, dostava nije ekspresna &
+         Polovni proizvodi se ne mogu isporučiti u roku od 24 sata \\ \hline
+    C2 & Ako je korisnik = gost, dostava nije ekspresna &
+         Ekspresna dostava je dostupna samo prijavljenim korisnicima \\ \hline
+    C3 & Ako je kategorija = monitor, brend nije Apple &
+         Apple monitori nisu u ponudi shopa \\ \hline
+    C4 & Ako je stanje = refurbished, sortiranje nije po ocjeni &
+         Refurbished proizvodi nemaju ocjene kupaca \\ \hline
+    C5 & Ako je valuta = USD, dostava nije lično preuzimanje &
+         Plaćanje u USD je namijenjeno kupcima iz inostranstva \\ \hline
   \end{tabularx}
 \end{table}
 
 Parametri i ograničenja zapisani su u ulaznom formatu alata PICT
 (program~\ref{lst:pictmodel}).
 
-\lstinputlisting[language=PICT,caption={PICT model (\texttt{src})},label={lst:pictmodel}]{src/model.txt}
-
+\lstinputlisting[language=PICT,float=!ht,caption={PICT model (\texttt{src/model.txt})},label={lst:pictmodel}]{src/model.txt}
 \section{Veličina prostora kombinacija}
 
 Ukupan broj svih mogućih kombinacija jednak je proizvodu broja vrijednosti
 svih parametara:
 \begin{equation}
   N_{\text{ukupno}} = \prod_{i=1}^{k} |V_i|
-  = 4 \cdot 4 \cdot 3 \cdot 3 \cdot 4 \cdot 3 \cdot 3
-  = 5184,
+  = 4 \cdot 4 \cdot 4 \cdot 3 \cdot 4 \cdot 3 \cdot 3 \cdot 3
+  = \textbf{20\,736},
   \label{eq:dekart}
 \end{equation}
 gdje je $k$ broj parametara, a $|V_i|$ broj vrijednosti parametra $P_i$.
-Nakon primjene ograničenja ostaje \popuni{2610} validnih kombinacija, a broj
-validnih parova vrijednosti koje treba pokriti iznosi \popuni{238}.
+Nakon primjene ograničenja ostaje 12\,420 validnih kombinacija, a broj
+validnih parova vrijednosti koje treba pokriti iznosi 337.
 
 \section{Generisanje testnog seta alatom PICT}
 
