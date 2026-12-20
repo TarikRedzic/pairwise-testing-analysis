@@ -2,15 +2,37 @@
 
 \section{PICT u odnosu na AI alat}
 
-\popuni{Uporediti pristupe: garancija pokrivenosti i poštovanja ograničenja
-kod algoritamskog generatora naspram AI alata; broj testova; ponovljivost
-rezultata; vrijeme i trud potreban za provjeru AI odgovora.}
+Osnovna razlika između dva pristupa je u garancijama.
+PICT pokrivenost parova i poštovanje ograničenja osigurava samim algoritmom, pa je za naš model dao 24 testa sa 100\,\% pokrivenosti i bez ijednog prekršenog ograničenja.
+AI alat takve garancije nema, jer ne izvršava algoritam, nego generiše tekst koji liči na ispravan odgovor.
+To je u eksperimentu priznao i sam AI alat, koji je na prvi upit odbio generisati set upravo zato što bez sistematske provjere ne može garantovati pokrivenost.
+Kada je ipak generisao set, rezultat je potvrdio tu procjenu: od 36 testova šest krši poslovna ograničenja, a 23 od 337 validnih parova (6,82\,\%) ostaju nepokrivena.
+Testovi koji krše ograničenja nisu samo suvišni, nego i štetni, jer se pri izvršavanju završavaju porukom o grešci i ne provjeravaju ništa od onoga što su trebali pokriti.
+
+AI alat je, dakle, istovremeno generisao 50\,\% više testova od PICT-a i postigao slabiju pokrivenost.
+Pri tome je teoretski minimum za ovaj model 16 testova (sekcija~4.1), pa je AI set od tog minimuma veći više nego dvostruko.
+Veći broj testova sam po sebi ne bi bio problem da je donio potpunu pokrivenost, ali ovdje on znači samo više posla pri izvršavanju, bez ikakve dobiti.
+
+Ponovljivost je druga važna razlika.
+PICT za isti model i istu verziju uvijek daje isti rezultat, pa se testni set može ponovo generisati i uporediti nakon svake izmjene modela.
+Odgovor AI alata zavisi od formulacije upita, verzije modela i slučajnosti pri generisanju, što se vidi i iz toga da je isti alat na prvi upit odbio zadatak, a na drugi ga izvršio.
+Isti upit sutra bi mogao dati drugačiji set, sa drugačijim greškama.
+
+Najveća praktična razlika je trud potreban za provjeru.
+Izlaz PICT-a se može koristiti odmah, dok se AI odgovoru ne može vjerovati bez nezavisne provjere.
+Za tu provjeru bila je potrebna verifikacijska skripta koja nabraja svih 20\,736 kombinacija i 337 validnih parova, što je zahtjevnije od samog pokretanja PICT-a.
+Drugim riječima, da bi se AI set mogao koristiti, potrebno je napisati alat koji već radi dio posla PICT-a, a nakon provjere AI set bi ionako trebalo ručno ispraviti ili zamijeniti.
 
 \section{Gdje AI ipak pomaže}
 
-\popuni{Npr. pomoć pri identifikaciji parametara i ograničenja, pisanje PICT
-modela, verifikacijske skripte i Playwright testova; preporuka da se AI
-koristi za modeliranje, a algoritamski alat za samo generisanje.}
+Iako AI alat nije dobra zamjena za algoritamski generator, koristan je u fazama oko samog generisanja.
+Prvo, može pomoći pri identifikaciji parametara i njihovih vrijednosti iz korisničkog interfejsa ili specifikacije, te predložiti poslovna ograničenja koja tester zatim potvrđuje u aplikaciji.
+Drugo, dobro prevodi pravila iz prirodnog jezika u sintaksu ulaznog modela za PICT, a eventualna greška se odmah vidi, jer PICT odbija neispravan model ili generiše set koji se može provjeriti.
+Treće, AI ubrzava pisanje pomoćnog koda, kao što su verifikacijska skripta i kostur data-driven Playwright testova, pod uslovom da se kod pregleda i testira.
+Pri tome treba paziti da AI ne piše oracle prepisivanjem logike same aplikacije, jer takav test ne može otkriti grešku u toj logici.
+
+Odbijanje AI alata na prvi upit pokazuje i da savremeni modeli djelimično prepoznaju granice svojih mogućnosti, što je korisno upozorenje korisniku.
+Međutim, kada je zahtjev za garancijom uklonjen, AI je ipak generisao set sa greškama, pa se na takvo upozorenje ne treba oslanjati kao na zaštitu.
 
 \section{Ograničenja istraživanja}
 

@@ -2,10 +2,19 @@
 
 \section{Obrazloženje teme}
 
-\popuni{Objasniti problem kombinatorne eksplozije: sistem sa $k$ parametara
-od kojih svaki ima $v$ vrijednosti ima $v^k$ kombinacija, pa testiranje svih
-kombinacija brzo postaje nemoguće. Navesti zašto je pairwise testiranje
-praktičan odgovor na taj problem.}
+Savremene aplikacije korisniku nude veliki broj opcija koje se mogu proizvoljno kombinovati.
+Ako sistem ima $k$ parametara i svaki od njih ima $v$ mogućih vrijednosti, broj svih kombinacija iznosi $v^k$, pa raste eksponencijalno sa brojem parametara.
+Ova pojava naziva se kombinatorna eksplozija.
+Za sistem testiran u ovom radu, sa osam parametara koji imaju po tri ili četiri vrijednosti, broj kombinacija iznosi $4^4 \cdot 3^4 = 20\,736$.
+Kada bi izvršavanje jednog testa trajalo samo jednu minutu, iscrpno testiranje trajalo bi oko 346 sati, odnosno više od 14 dana neprekidnog rada.
+Dodavanjem samo dva parametra sa po četiri vrijednosti taj broj bi porastao na više od 330 hiljada kombinacija.
+Zbog toga je testiranje svih kombinacija u praksi nemoguće, pa je potrebno izabrati mali podskup testova koji ipak otkriva najveći dio defekata.
+
+Pairwise testiranje bira testove tako da se svaki par vrijednosti bilo koja dva parametra pojavi u bar jednom testu.
+Broj potrebnih testova tada ne raste eksponencijalno, nego približno sa kvadratom broja vrijednosti najvećeg parametra i logaritamski sa brojem parametara.
+Uz to, realni sistemi imaju poslovna pravila koja neke kombinacije zabranjuju, pa generator mora poštovati i ta ograničenja.
+Ručno sastavljanje takvog skupa je sporo i podložno greškama, zbog čega se koriste specijalizovani alati poput Microsoft PICT-a.
+Pojavom velikih jezičkih modela otvara se pitanje da li AI alat može isti zadatak riješiti samo na osnovu opisa u prirodnom jeziku.
 
 Empirijska istraživanja pokazuju da je velika većina softverskih defekata
 uzrokovana pojedinačnim vrijednostima parametara ili interakcijom svega dva
@@ -39,7 +48,9 @@ kršiti ograničenja.
 
 \section{Struktura rada}
 
-\popuni{Po jedna rečenica o svakom poglavlju: u poglavlju~2 opisan je
-testirani sistem i alati, u poglavlju~3 metodologija i AI upiti, u
-poglavlju~4 rezultati, poređenje i dokazi o izvršenju, a u poglavlju~5
-kritički osvrt, nakon čega slijedi zaključak.}
+Rad je pored uvoda organizovan u pet cjelina.
+U poglavlju~2 opisani su testirani sistem TechFilter.ba i alati korišteni u istraživanju.
+Poglavlje~3 predstavlja metodologiju: modeliranje parametara i poslovnih ograničenja, veličinu prostora kombinacija, te generisanje testnih setova alatom PICT i AI alatom.
+U poglavlju~4 dati su rezultati: oba testna seta, verifikacija njihove pokrivenosti parova, automatizacija testova alatom Playwright i pronađeni interakcijski defekti.
+Poglavlje~5 sadrži kritički osvrt na poređenje PICT-a i AI alata, kao i ograničenja istraživanja.
+Zaključak sumira rezultate u odnosu na ciljeve rada, a u prilozima su dati AI generisani testni set, verifikacijska skripta sa logom i kod Playwright testova.

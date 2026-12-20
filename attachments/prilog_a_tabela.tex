@@ -1,0 +1,60 @@
+% Generisano skriptom src/ai_u_latex.py - ne uređivati ručno.
+% Potrebno u preambuli main.tex: \usepackage[table]{xcolor} i \usepackage{longtable}
+% longtable se, za razliku od table, prelama preko više stranica.
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lllllllll}
+\caption{Pairwise testni set generisan AI alatom}\label{tab:ai_set}\\
+\hline
+\textbf{TC} & \textbf{Kategorija} & \textbf{Brend} & \textbf{Cijena (KM)} & \textbf{Stanje} & \textbf{Sortiranje} & \textbf{Valuta} & \textbf{Korisnik} & \textbf{Dostava} \\
+\hline
+\endfirsthead
+\multicolumn{9}{l}{\textit{Nastavak tabele \ref{tab:ai_set}}}\\
+\hline
+\textbf{TC} & \textbf{Kategorija} & \textbf{Brend} & \textbf{Cijena (KM)} & \textbf{Stanje} & \textbf{Sortiranje} & \textbf{Valuta} & \textbf{Korisnik} & \textbf{Dostava} \\
+\hline
+\endhead
+\hline
+\endfoot
+\endlastfoot
+TC01 & laptop & svi & sve & novo & relevantnost & KM & gost & standardna \\
+\rowcolor{gray!25} TC02$^{*}$ & telefon & Apple & do 500 & polovno & cijena ras. & EUR & registrovan & ekspresna \\
+TC03 & tablet & Samsung & 500--1500 & refurb. & cijena op. & USD & premium & standardna \\
+TC04 & monitor & Lenovo & preko 1500 & novo & ocjena & KM & registrovan & lično \\
+TC05 & laptop & Apple & 500--1500 & polovno & cijena op. & USD & premium & standardna \\
+TC06 & telefon & Samsung & preko 1500 & refurb. & relevantnost & KM & gost & lično \\
+TC07 & tablet & Lenovo & sve & novo & cijena ras. & EUR & registrovan & standardna \\
+TC08 & monitor & svi & do 500 & polovno & cijena op. & EUR & premium & lično \\
+\rowcolor{gray!25} TC09$^{*}$ & laptop & Samsung & preko 1500 & refurb. & ocjena & KM & registrovan & standardna \\
+TC10 & telefon & Lenovo & sve & novo & relevantnost & USD & premium & ekspresna \\
+TC11 & tablet & svi & do 500 & polovno & cijena ras. & KM & gost & standardna \\
+\rowcolor{gray!25} TC12$^{*}$ & monitor & Apple & 500--1500 & refurb. & ocjena & EUR & registrovan & lično \\
+TC13 & laptop & Lenovo & do 500 & novo & cijena op. & EUR & gost & standardna \\
+TC14 & telefon & svi & 500--1500 & polovno & ocjena & USD & registrovan & standardna \\
+TC15 & tablet & Apple & preko 1500 & refurb. & relevantnost & KM & premium & lično \\
+TC16 & monitor & Samsung & sve & novo & cijena ras. & USD & gost & standardna \\
+TC17 & laptop & svi & 500--1500 & refurb. & cijena ras. & EUR & premium & standardna \\
+TC18 & telefon & Apple & preko 1500 & novo & cijena op. & KM & gost & lično \\
+TC19 & tablet & Samsung & sve & polovno & relevantnost & USD & registrovan & standardna \\
+TC20 & monitor & Lenovo & do 500 & refurb. & cijena op. & EUR & premium & standardna \\
+TC21 & laptop & Apple & sve & novo & ocjena & USD & registrovan & ekspresna \\
+TC22 & telefon & Samsung & do 500 & polovno & cijena op. & KM & premium & lično \\
+TC23 & tablet & Lenovo & 500--1500 & refurb. & cijena ras. & EUR & gost & standardna \\
+TC24 & monitor & svi & preko 1500 & novo & relevantnost & KM & registrovan & ekspresna \\
+TC25 & laptop & Samsung & do 500 & polovno & relevantnost & EUR & gost & lično \\
+TC26$^{+}$ & telefon & Lenovo & 500--1500 & refurb. & cijena op. & USD & premium & standardna \\
+TC27 & tablet & svi & preko 1500 & novo & ocjena & KM & registrovan & lično \\
+\rowcolor{gray!25} TC28$^{*}$ & monitor & Apple & sve & polovno & cijena ras. & EUR & premium & standardna \\
+TC29 & laptop & Lenovo & preko 1500 & refurb. & relevantnost & KM & gost & standardna \\
+\rowcolor{gray!25} TC30$^{*}$ & telefon & svi & sve & novo & cijena ras. & USD & registrovan & lično \\
+TC31 & tablet & Apple & do 500 & polovno & cijena op. & EUR & premium & standardna \\
+TC32 & monitor & Samsung & 500--1500 & novo & relevantnost & KM & gost & standardna \\
+TC33 & laptop & svi & do 500 & refurb. & cijena op. & USD & registrovan & standardna \\
+TC34 & telefon & Apple & 500--1500 & polovno & relevantnost & KM & premium & lično \\
+\rowcolor{gray!25} TC35$^{*}$ & tablet & Samsung & preko 1500 & novo & cijena ras. & EUR & gost & ekspresna \\
+TC36 & monitor & Lenovo & sve & refurb. & cijena op. & USD & premium & standardna \\
+\hline
+\multicolumn{9}{p{0.95\linewidth}}{\footnotesize $^{*}$ test krši poslovno ograničenje (TC02: C1; TC09: C4; TC12: C3, C4; TC28: C3; TC30: C5; TC35: C2)}\\
+\multicolumn{9}{p{0.95\linewidth}}{\footnotesize $^{+}$ test ne pokriva nijedan par koji nije pokriven u prethodnim testovima}\\
+\end{longtable}
+}

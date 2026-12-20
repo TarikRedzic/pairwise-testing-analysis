@@ -16,7 +16,7 @@ pa svih $4 \cdot 4 = 16$ njihovih parova mora biti pokriveno, a svaki test
 pokriva tačno jedan od njih. Zato nijedan pairwise set za ovaj model ne može
 imati manje od 16 testova.
 
-AI alat je za isti zadatak generisao \popuni{A} testnih slučajeva. Kompletan
+AI alat je za isti zadatak generisao 36 testnih slučajeva. Kompletan
 AI set dat je u prilogu~\ref{pril:ai}.
 
 \begin{table}[!ht]
@@ -73,15 +73,15 @@ prikazani u tabeli~\ref{tab:poredjenje}.
   \centering
   \begin{tabularx}{\textwidth}{|L|c|c|}
     \hline
-    \textbf{Metrika} & \textbf{PICT} & \textbf{AI (\popuni{alat})} \\
+    \textbf{Metrika} & \textbf{PICT} & \textbf{AI (ChatGPT)} \\
     \hline\hline
-    Broj testnih slučajeva                        & 24 & \popuni{} \\ \hline
-    Testova viška u odnosu na PICT                & --        & \popuni{} \\ \hline
-    Pokriveni validni parovi (od 337)    & 337 & \popuni{} \\ \hline
-    Pokrivenost parova (\%)                       & 100,00 & \popuni{} \\ \hline
-    Testovi koji krše ograničenja                 & 0 & \popuni{} \\ \hline
-    Smanjenje u odnosu na Dekartov proizvod (\%)  & 99,88 & \popuni{} \\ \hline
-    Vrijeme generisanja                           & $<$ 0,01~s & \popuni{} \\ \hline
+    Broj testnih slučajeva                        & 24 & 36 \\ \hline
+    Testova viška u odnosu na PICT                & --        & 12 \\ \hline
+    Pokriveni validni parovi (od 337)    & 337 & 314 \\ \hline
+    Pokrivenost parova (\%)                       & 100,00 & 93,18 \\ \hline
+    Testovi koji krše ograničenja                 & 0 & 6 \\ \hline
+    Smanjenje u odnosu na Dekartov proizvod (\%)  & 99,88 & 99,83 \\ \hline
+    Vrijeme generisanja                           & $<$ 0,01~s & $\approx$\,30~s \\ \hline
   \end{tabularx}
 
   \vspace{0.15cm}
@@ -91,8 +91,19 @@ iz razloga što ih nema. U slučaju da ih je bilo, tekst bi bio ispisan za svaki
 \end{table}
 
 
-\popuni{Analiza: navesti primjere nepokrivenih parova i prekršenih
-ograničenja u AI matrici i objasniti zašto je do toga došlo.}
+AI alat je generisao 36 testova, što je 12 testova više od PICT-a.
+Uprkos većem broju testova, pokriveno je samo 314 od 337 validnih parova (93,18\,\%), pa 23 para ostaju neprovjerena.
+Šest testova krši poslovna ograničenja: TC02 krši C1 (polovni proizvod uz ekspresnu dostavu), TC09 krši C4 (refurbished proizvod sortiran po ocjeni), TC12 krši istovremeno C3 i C4 (Apple monitor, refurbished uz sortiranje po ocjeni), TC28 krši C3 (Apple monitor), TC30 krši C5 (USD uz lično preuzimanje), a TC35 krši C2 (gost uz ekspresnu dostavu).
+Svih pet ograničenja prekršeno je bar jednom.
+Takvi testovi se ne računaju u pokrivenost, jer bi ih aplikacija odbila porukom o grešci, pa parovi koje sadrže u stvarnosti nisu testirani.
+Pored toga, test TC26 ne pokriva nijedan par koji nije već pokriven u prethodnim testovima, pa je potpuno suvišan.
+
+Greške AI alata imaju jasan obrazac.
+Vrijednosti prva tri parametra AI je rasporedio ciklično i potpuno ravnomjerno (svaka vrijednost se pojavljuje tačno 9 puta), ali je vrijednosti koje učestvuju u ograničenjima izbjegavao: ekspresna dostava pojavljuje se u samo 5 od 36 testova, a sortiranje po ocjeni u samo 6.
+Zbog toga je čak 8 od 23 nepokrivena para vezano za ekspresnu dostavu (npr. Cijena = Do500 i Dostava = Ekspresna), a 5 za sortiranje po ocjeni (npr. Sortiranje = Ocjena i Korisnik = Gost).
+Ukupno 19 od 23 nepokrivena para (83\,\%) sadrži bar jednu vrijednost iz nekog ograničenja, iako je takvih među svim validnim parovima 54\,\%.
+Istovremeno, i u rijetkim testovima u kojima je ove vrijednosti koristio AI ih je kombinovao bez provjere ograničenja: od 5 testova sa ekspresnom dostavom dva krše ograničenje, a od 6 testova sa sortiranjem po ocjeni dva krše C4.
+AI alat, dakle, griješi upravo kod vrijednosti iz ograničenja, i to na oba načina: rijetko ih koristi, pa ostaju nepokriveni parovi, a kad ih koristi, često krši ograničenja.
 
 \section{Automatizacija testova}
 
