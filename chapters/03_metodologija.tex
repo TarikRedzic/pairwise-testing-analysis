@@ -96,12 +96,26 @@ pict src/model.txt /o:2 > src/pict_testovi.tsv
 
 \section{Generisanje testnog seta AI alatom}
 
-Isti zadatak postavljen je alatu \popuni{naziv, model i datum}, bez
+Isti zadatak postavljen je alatu ChatGPT, GPT-6, 20.12.2026 bez
 korištenja PICT-a u pozadini. Tačan tekst upita prikazan je u
 programu~\ref{lst:prompt}, a odgovor AI alata sačuvan je u fajlu
 \path{src/ai_testovi.tsv} i dat u prilogu~\ref{pril:ai}.
 
 \lstinputlisting[numbers=none,caption={Upit postavljen AI alatu (\texttt{src/ai\_prompt.txt})},label={lst:prompt}]{src/ai_prompt.txt}
 
-\popuni{Navesti da li je bilo više pokušaja ili dodatnih upita (npr. „provjeri
-da li si pokrio sve parove”) i kako se rezultat mijenjao.}
+Upit sadrži parametre i ograničenja u istom obliku kao PICT model i traži odgovor u TSV formatu, tako da se AI set može bez izmjena provjeriti verifikacijskom skriptom i izvršiti istim Playwright testovima kao PICT set.
+AI alatu je izričito zabranjeno da pokreće kod ili koristi biblioteke za generisanje, kako bi se mjerila sposobnost samog modela, a ne algoritma koji bi on pozvao.
+
+Na prvi upit AI alat je odbio generisati testni set, uz obrazloženje da bez sistematske provjere pokrivenosti ne može garantovati da je ručno generisan skup minimalan i da pokriva sve validne parove.
+Prvi odgovor sačuvan je u fajlu \path{results/ai_odgovor_1.txt}.
+Zbog toga je u istom razgovoru poslan jedan dodatni upit (\path{src/ai_prompt_2.txt}), koji ne daje nikakve informacije o rješenju, nego samo uklanja zahtjev za garancijom:
+
+\begin{quote}
+\small\itshape
+Razumijem da ne možeš garantovati minimalnost bez provjere.
+Pokrivenost i ograničenja provjerićemo mi nezavisno, skriptom.
+Svejedno generiši najbolji skup koji možeš, bez pokretanja koda, u formatu koji sam tražio (jedan blok koda, TSV, sa zaglavljem).
+\end{quote}
+
+Na drugi upit AI alat je vratio testni set od 36 testnih slučajeva, koji je bez ikakvih ručnih izmjena sačuvan u fajlu \path{src/ai_testovi.tsv}.
+Odgovor nije ispravljan, jer su upravo greške AI alata predmet mjerenja.

@@ -1,2 +1,39 @@
-Ovaj fajl se zamjenjuje stvarnim izlazom skripte:
-python src/verifikacija.py src/pict_testovi.tsv src/ai_testovi.tsv > results/verifikacija_log.txt
+Dekartov proizvod: 20736 kombinacija, validnih: 12420
+Broj validnih parova: 337
+
+=== src\pict_testovi.tsv ===
+Broj testova: 24
+Pokriveni validni parovi: 337 / 337 (100.00 %)
+
+=== src\ai_testovi.tsv ===
+Broj testova: 36
+  TC2 krši ograničenja: C1
+  TC9 krši ograničenja: C4
+  TC12 krši ograničenja: C3, C4
+  TC28 krši ograničenja: C3
+  TC30 krši ograničenja: C5
+  TC35 krši ograničenja: C2
+Pokriveni validni parovi: 314 / 337 (93.18 %)
+  nepokriven par: Brend=Apple, Sortiranje=CijenaRastuce
+  nepokriven par: Brend=Lenovo, Stanje=Polovno
+  nepokriven par: Brend=Samsung, Dostava=Ekspresna
+  nepokriven par: Brend=Samsung, Sortiranje=Ocjena
+  nepokriven par: Cijena=Do500, Dostava=Ekspresna
+  nepokriven par: Cijena=Do500, Sortiranje=Ocjena
+  nepokriven par: Cijena=Od500do1500, Dostava=Ekspresna
+  nepokriven par: Cijena=Preko1500, Sortiranje=CijenaRastuce
+  nepokriven par: Cijena=Preko1500, Stanje=Polovno
+  nepokriven par: Cijena=Preko1500, Valuta=EUR
+  nepokriven par: Cijena=Preko1500, Valuta=USD
+  nepokriven par: Cijena=Sve, Dostava=Licno
+  nepokriven par: Kategorija=Tablet, Dostava=Ekspresna
+  nepokriven par: Kategorija=Telefon, Sortiranje=CijenaRastuce
+  nepokriven par: Kategorija=Telefon, Valuta=EUR
+  nepokriven par: Sortiranje=CijenaOpadajuce, Dostava=Ekspresna
+  nepokriven par: Sortiranje=CijenaRastuce, Dostava=Ekspresna
+  nepokriven par: Sortiranje=CijenaRastuce, Dostava=Licno
+  nepokriven par: Sortiranje=Ocjena, Korisnik=Gost
+  nepokriven par: Sortiranje=Ocjena, Korisnik=Premium
+  nepokriven par: Sortiranje=Ocjena, Valuta=EUR
+  nepokriven par: Stanje=Refurbished, Dostava=Ekspresna
+  nepokriven par: Valuta=EUR, Dostava=Ekspresna

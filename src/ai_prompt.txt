@@ -1,0 +1,35 @@
+Treba mi pairwise (2-way, all-pairs) testni set za web shop
+sa 8 parametara i 5 poslovnih ograničenja.
+
+Parametri i vrijednosti (koristi ih tačno ovako napisane):
+Kategorija: Laptop, Telefon, Tablet, Monitor
+Brend: Svi, Apple, Samsung, Lenovo
+Cijena: Sve, Do500, Od500do1500, Preko1500
+Stanje: Novo, Polovno, Refurbished
+Sortiranje: Relevantnost, CijenaRastuce, CijenaOpadajuce, Ocjena
+Valuta: BAM, EUR, USD
+Korisnik: Gost, Registrovan, Premium
+Dostava: Standardna, Ekspresna, Licno
+
+Ograničenja (nijedan test ih ne smije prekršiti):
+C1: IF [Stanje] = "Polovno" THEN [Dostava] <> "Ekspresna";
+C2: IF [Korisnik] = "Gost" THEN [Dostava] <> "Ekspresna";
+C3: IF [Kategorija] = "Monitor" THEN [Brend] <> "Apple";
+C4: IF [Stanje] = "Refurbished" THEN [Sortiranje] <> "Ocjena";
+C5: IF [Valuta] = "USD" THEN [Dostava] <> "Licno";
+
+Zadatak:
+Generiši minimalan broj testnih slučajeva koji pokriva 100 %
+svih validnih parova vrijednosti. Par je validan ako postoji
+bar jedna kombinacija svih 8 parametara koja ga sadrži i ne krši
+nijedno ograničenje. Nijedan test ne smije kršiti ograničenja.
+Testove generiši sam. Ne pokreći kod i ne koristi alate ni
+biblioteke za generisanje (PICT, allpairspy i slično).
+
+Format odgovora:
+- jedan blok koda sa tabelom u TSV formatu (kolone odvojene tabom),
+- prvi red je zaglavlje: Kategorija, Brend, Cijena, Stanje,
+  Sortiranje, Valuta, Korisnik, Dostava (tim redom),
+- svaki sljedeći red je jedan testni slučaj,
+- bez rednih brojeva, dodatnih kolona i komentara u bloku koda,
+- ispod bloka koda napiši samo ukupan broj testova.
