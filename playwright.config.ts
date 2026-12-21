@@ -6,7 +6,7 @@ export default defineConfig({
   testDir: 'src',
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: 'http://localhost:8080',
+    baseURL: process.env.BASE_URL ?? 'http://localhost:8080',
     screenshot: 'only-on-failure',
   },
   webServer: {

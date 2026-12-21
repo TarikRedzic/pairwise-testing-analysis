@@ -2,8 +2,21 @@
 \addcontentsline{toc}{chapter}{Zaključak}
 \markboth{Zaključak}{}
 
-\popuni{Sumarno prikazati rezultate prema ciljevima iz uvoda: koliko je
-puta smanjen broj testova u odnosu na Dekartov proizvod, kakav je bio
-kvalitet AI matrice u odnosu na PICT (pokrivenost, višak testova,
-prekršena ograničenja), koji su defekti pronađeni i šta je opšti zaključak
-o upotrebi AI alata u kombinatornom testiranju.}
+Model sa osam parametara ima 20\,736 mogućih kombinacija, dok PICT sa 24
+testa pokriva svih 337 validnih parova i smanjuje broj izvršavanja za
+99,88\,\%.
+AI je generisao 36 testova, odnosno 12 više od PICT-a, ali pokrio je samo
+314 validnih parova (93,18\,\%) i uključio šest kombinacija koje krše
+poslovna ograničenja.
+Playwright oracle prošao je svih 24 testa na referentnoj verziji shopa.
+Na verziji sa ubačenim greškama PICT i AI testovi zajedno su potvrdili četiri
+defekta:
+pogrešno filtriranje cijene u EUR, izostavljanje Samsung tableta, pogrešnu
+cijenu dostave za Premium korisnika pri ličnom preuzimanju i obrnuto
+sortiranje refurbished proizvoda po cijeni.
+AI skup je izvršio iste provjere, ali njegova nepotpuna pokrivenost i
+nevalidne kombinacije pokazuju da se AI generisani skup ne može koristiti
+bez nezavisne provjere.
+Za ovaj model PICT je pouzdaniji izbor za generisanje pairwise testova,
+dok AI može pomoći pri pisanju modela i pomoćnog koda ako se njegov rezultat
+provjeri prema specifikaciji.

@@ -121,8 +121,19 @@ aplikacije, iz kataloga proizvoda i pravila iz specifikacije. Kompletan kod
 testova dat je u prilogu~\ref{pril:playwright}
 (program~\ref{lst:playwright}).
 
-\popuni{Opisati podešavanje okruženja (npr. zasebni projekti za browsere i
-rezolucije u datoteci \texttt{playwright.config.ts}).}
+Testovi su pokrenuti u Chromium pregledniku na Windowsu, uz Playwright Test
+(verzija 1.66.0) i TypeScript.
+Podešavanje u \path{playwright.config.ts} koristi bazni URL lokalnog servera
+\texttt{http://localhost:8080}, pokreće Python HTTP server nad folderom
+\path{sut} i čuva screenshot svakog neuspjelog testa.
+Svaki red TSV datoteke pokreće se kao zaseban test, a izbor skupa se zadaje
+varijablom \texttt{TESTNI\_SET}; bez nje se izvršava PICT skup.
+Za provjeru oraclea korištena je referentna verzija aplikacije
+\texttt{/?fixed=1}, nakon čega su testovi pokrenuti na uobičajenoj verziji
+sa namjerno ubačenim defektima.
+Na referentnoj verziji svih 24 PICT testa prolaze.
+Na uobičajenoj verziji PICT skup otkriva četiri vrste defekata, opisane u
+sekciji~4.5.
 
 \section{Dokazi o izvršenju}
 
@@ -139,17 +150,32 @@ dostupni su u repozitoriju:
   \label{fig:pict}
 \end{figure}
 
-% Otkomentarisati kada dodate screenshot u folder images/
-% \begin{figure}[!ht]
-%   \centering
-%   \includegraphics[width=0.9\textwidth]{playwright-report.png}
-%   \caption{Izvještaj Playwright izvršavanja}
-%   \label{fig:report}
-% \end{figure}
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.95\textwidth]{playwright-pict-report.png}
+  \caption{Playwright izvještaj za PICT skup na verziji shopa sa defektima}
+  \label{fig:playwright-pict}
+\end{figure}
 
-\popuni{Ubaciti screenshotove izvršavanja (Playwright HTML izvještaj,
-izlaz PICT-a, izlaz verifikacijske skripte) i kratko ih prokomentarisati.
-Kompletan log verifikacije dat je u prilogu~\ref{pril:kod}.}
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.85\textwidth]{playwright-test-failed.png}
+  \caption{Stranica nakon TC05: prikazuje se ID 192, dok oracle očekuje ID 191 i 192}
+  \label{fig:playwright-defekt}
+\end{figure}
+
+Playwrightov izvještaj prikazuje prolazne i neuspjele testove, a detalj
+neuspjelog slučaja sadrži očekivane i dobijene vrijednosti i screenshot
+stranice.
+Slika~\ref{fig:playwright-pict} prikazuje sažetak PICT izvršavanja, dok
+slika~\ref{fig:playwright-defekt} prikazuje detalj TC05.
+Na referentnoj verziji sa parametrom \texttt{fixed=1} prolaze sva 24 testa,
+što potvrđuje ispravnost oraclea.
+Na verziji sa defektima pada 7 PICT testova; oni ukazuju na četiri različita
+problema opisanih u sekciji~4.5.
+AI set sadrži 6 slučajeva koji krše poslovna ograničenja, pa padaju na
+provjeri poruke greške.
+Od preostalih 30 validnih AI slučajeva, 10 otkriva ubačene defekte.
 
 \section{Pronađeni interakcijski defekti}
 
@@ -163,9 +189,25 @@ Kompletan log verifikacije dat je u prilogu~\ref{pril:kod}.}
   \textbf{ID} & \textbf{Kombinacija} & \textbf{Opis defekta} & \textbf{Ozbiljnost} \\
   \hline\hline
   \endhead
-  BUG-01 & \popuni{npr. Safari + 390×844} & \popuni{koraci, očekivano i stvarno ponašanje} & \popuni{Visoka} \\ \hline
-  BUG-02 & \popuni{} & \popuni{} & \popuni{} \\ \hline
+  BUG-01 & TC05, TC12, TC17: EUR + preko 1500 KM &
+  Uz kategoriju Monitor, brend Lenovo, stanje Polovno, sortiranje Ocjena,
+  valutu EUR, Premium i standardnu dostavu, očekivana su dva proizvoda
+  (ID 191 i 192), ali prikazuje se samo ID 192.
+  Filter pogrešno upoređuje cijenu preračunatu u EUR s pragom definisanim
+  u KM. & Srednja \\ \hline
+  BUG-02 & AI TC19: Tablet + Samsung &
+  Za Samsung tablet u stanju Polovno, cijenu Sve i sortiranje Relevantnost
+  očekivani su svi proizvodi iz kataloga, ali prvi proizvod nedostaje u
+  rezultatima.
+  Isti propust se vidi u PICT TC08, uz dodatni problem sa sortiranjem.
+  & Srednja \\ \hline
+  BUG-03 & TC09: Premium + lično preuzimanje &
+  Očekivana cijena dostave je 0 KM, ali stranica prikazuje 5 KM.
+  Isti problem se pojavljuje u drugim testovima sa Premium korisnikom i
+  ličnim preuzimanjem. & Srednja \\ \hline
+  BUG-04 & TC13, TC20: Refurbished + cijena opadajuće &
+  Očekivani redoslijed je od skupljeg prema jeftinijem proizvodu, ali
+  rezultati su poredani od jeftinijeg prema skupljem.
+  Oracle poredi redoslijed ID-jeva sa pravilom sortiranja iz specifikacije.
+  & Srednja \\ \hline
 \end{longtable}
-
-\popuni{Ako defekti nisu pronađeni, navesti to i objasniti šta je
-testirano.}

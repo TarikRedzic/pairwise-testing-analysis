@@ -45,21 +45,32 @@ type Proizvod = {
 };
 
 function ocekivaniProizvodi(katalog: Proizvod[], tc: TestSlucaj): number[] {
-  // TODO: zadržati proizvode koji odgovaraju kategoriji, brendu ('Svi' = bilo koji),
-  //       stanju i cjenovnom rangu (rangovi su UVIJEK u KM, vidi specifikaciju)
-  const filtrirani = katalog.filter(p => p.kategorija === tc.Kategorija);
+  const filtrirani = katalog.filter(p => {
+    if (p.kategorija !== tc.Kategorija) return false;
+    if (tc.Brend !== 'Svi' && p.brend !== tc.Brend) return false;
+    if (p.stanje !== tc.Stanje) return false;
+    if (tc.Cijena === 'Do500' && p.cijenaKM >= 500) return false;
+    if (tc.Cijena === 'Od500do1500' && (p.cijenaKM < 500 || p.cijenaKM > 1500)) return false;
+    if (tc.Cijena === 'Preko1500' && p.cijenaKM <= 1500) return false;
+    return true;
+  });
 
-  // TODO: sortirati po tc.Sortiranje (Relevantnost, CijenaRastuce,
-  //       CijenaOpadajuce, Ocjena); kod jednakih vrijednosti manji id ide prvi
-
+  const poId = (a: Proizvod, b: Proizvod) => a.id - b.id;
+  if (tc.Sortiranje === 'CijenaRastuce') filtrirani.sort((a, b) => a.cijenaKM - b.cijenaKM || poId(a, b));
+  else if (tc.Sortiranje === 'CijenaOpadajuce') filtrirani.sort((a, b) => b.cijenaKM - a.cijenaKM || poId(a, b));
+  else if (tc.Sortiranje === 'Ocjena') filtrirani.sort((a, b) => (b.ocjena ?? -Infinity) - (a.ocjena ?? -Infinity) || poId(a, b));
+  else filtrirani.sort(poId);
   return filtrirani.map(p => p.id);
 }
 
 function ocekivanaDostava(tc: TestSlucaj): number {
-  // TODO: cijena dostave u KM iz tabele u specifikaciji (korisnik x način dostave),
-  //       preračunata u tc.Valuta (1 EUR = 1,95583 KM, 1 USD = 1,80 KM)
-  //       i zaokružena na dvije decimale
-  return 0;
+  const cijeneKM: Record<string, Record<string, number>> = {
+    Gost: { Standardna: 10, Ekspresna: 0, Licno: 0 },
+    Registrovan: { Standardna: 7, Ekspresna: 20, Licno: 0 },
+    Premium: { Standardna: 0, Ekspresna: 10, Licno: 0 },
+  };
+  const kurs: Record<string, number> = { BAM: 1, EUR: 1.95583, USD: 1.8 };
+  return Math.round((cijeneKM[tc.Korisnik][tc.Dostava] / kurs[tc.Valuta]) * 100) / 100;
 }
 
 // ---------------------------------------------------------------------
@@ -69,7 +80,7 @@ testovi.forEach((tc, i) => {
   const opis = Object.values(tc).join(' / ');
 
   test(`TC${String(i + 1).padStart(2, '0')}: ${opis}`, async ({ page }) => {
-    await page.goto('/');
+    await page.goto(process.env.FIXED_SUT === '1' ? '/?fixed=1' : '/');
 
     // Postavljanje svih parametara iz reda TSV fajla
     for (const [kolona, id] of Object.entries(POLJA)) {
