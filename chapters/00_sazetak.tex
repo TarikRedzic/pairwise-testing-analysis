@@ -2,12 +2,22 @@
 
 \section*{Sažetak}
 
-\popuni{U sažetku (do 500 riječi) dati koncizan opis: koji sistem je testiran,
-koliko parametara i poslovnih ograničenja je modelirano, koliko kombinacija ima
-puni Dekartov proizvod, koliko testova je generisao PICT, a koliko AI alat,
-kolika je bila stvarna pokrivenost parova AI matrice i da li je prekršila
-ograničenja, te koji su interakcijski defekti pronađeni automatizovanim
-izvršavanjem. U sažetku se ne navode reference niti pregled poglavlja.}
+Testiranje sistema sa mnogo parametara suočava se sa kombinatornom
+eksplozijom: osam parametara web shopa TechFilter.ba daje 20\,736 kombinacija.
+U radu je primijenjeno pairwise testiranje i ispitano koliko dobro AI alat
+može samostalno generisati pairwise set u poređenju sa alatom Microsoft PICT.
+
+Uz pet poslovnih ograničenja model ima 337 validnih parova. PICT ih pokriva
+sve sa 24 testa, bez prekršenih ograničenja, što je smanjenje od 99,88\,\%.
+ChatGPT je generisao 36 testova koji pokrivaju 314 parova (93,18\,\%), a šest
+testova krši ograničenja.
+
+Testovi su automatizovani u alatu Playwright i izvršeni nad verzijom shopa sa
+pet ubačenih defekata. PICT set otkrio je četiri, a AI set tri, jer se
+kombinacija koja izaziva jedan od defekata našla samo u nevalidnom AI testu.
+Peti defekt, koji zahtijeva kombinaciju tri vrijednosti, nije otkrio nijedan
+set. Algoritamski generator pokazao se pouzdanijim, a AI set zahtijeva
+nezavisnu provjeru pokrivenosti.
 
 \vspace{1cm}
 {\raggedright
@@ -17,7 +27,22 @@ Playwright\par}
 
 \section*{Abstract}
 
-\popuni{Prevod sažetka na engleski jezik.}
+Testing systems with many parameters faces a combinatorial explosion: the
+eight parameters of the TechFilter.ba web shop yield 20,736 combinations.
+This work applies pairwise testing and examines how well an AI tool can
+independently generate a pairwise set compared to Microsoft PICT.
+
+With five business constraints, the model has 337 valid pairs. PICT covers
+all of them with 24 tests and no violated constraints, a reduction of
+99.88\,\%. ChatGPT generated 36 tests covering 314 pairs (93.18\,\%), and six
+tests violate constraints.
+
+The tests were automated in Playwright and run against a version of the shop
+with five seeded faults. The PICT set detected four and the AI set three,
+because the combination triggering one fault appeared only in an invalid AI
+test. The fifth fault, which requires a combination of three values, was not
+detected by either set. The algorithmic generator proved more reliable, while
+an AI-generated set requires independent coverage verification.
 
 \vspace{1cm}
 {\raggedright

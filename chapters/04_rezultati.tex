@@ -62,7 +62,7 @@ AI set dat je u prilogu~\ref{pril:ai}.
 \section{Verifikacija pokrivenosti i poređenje}
 
 Obje matrice provjerene su skriptom \path{src/verifikacija.py}
-(prilog~\ref{pril:src}), koja generiše sve validne parove iz modela, računa
+(prilog~\ref{pril:kod}), koja generiše sve validne parove iz modela, računa
 koje parove pokriva svaka matrica i za svaki test provjerava ograničenja.
 Testovi koji krše ograničenja ne računaju se u pokrivenost. Rezultati su
 prikazani u tabeli~\ref{tab:poredjenje}.
@@ -82,6 +82,7 @@ prikazani u tabeli~\ref{tab:poredjenje}.
     Testovi koji krše ograničenja                 & 0 & 6 \\ \hline
     Smanjenje u odnosu na Dekartov proizvod (\%)  & 99,88 & 99,83 \\ \hline
     Vrijeme generisanja                           & $<$ 0,01~s & $\approx$\,30~s \\ \hline
+    Otkriveni ubačeni defekti                     & 4 od 5 & 3 od 5 \\ \hline
   \end{tabularx}
 
   \vspace{0.15cm}
@@ -175,7 +176,8 @@ Na verziji sa defektima pada 7 PICT testova; oni ukazuju na četiri različita
 problema opisanih u sekciji~4.5.
 AI set sadrži 6 slučajeva koji krše poslovna ograničenja, pa padaju na
 provjeri poruke greške.
-Od preostalih 30 validnih AI slučajeva, 10 otkriva ubačene defekte.
+Od preostalih 30 validnih AI slučajeva, 10 otkriva ubačene defekte, ali
+nijedan ne otkriva defekt BUG-01 (sekcija~4.5).
 
 \section{Pronađeni interakcijski defekti}
 
@@ -211,3 +213,36 @@ Od preostalih 30 validnih AI slučajeva, 10 otkriva ubačene defekte.
   Oracle poredi redoslijed ID-jeva sa pravilom sortiranja iz specifikacije.
   & Srednja \\ \hline
 \end{longtable}
+
+\begin{table}[H]
+  \caption{Otkrivanje ubačenih defekata po testnom setu}
+  \label{tab:otkrivanje}
+  \centering
+  \begin{tabularx}{\textwidth}{|l|L|L|}
+    \hline
+    \textbf{Defekt} & \textbf{PICT set} & \textbf{AI set} \\
+    \hline\hline
+    BUG-01 & TC05, TC12, TC17 & nije otkriven \\ \hline
+    BUG-02 & TC08 & TC03, TC19 \\ \hline
+    BUG-03 & TC09 & TC08, TC15, TC22, TC34 \\ \hline
+    BUG-04 & TC08, TC13, TC20 & TC03, TC20, TC26, TC33, TC36 \\ \hline
+    3-way defekt & nije otkriven & nije otkriven \\ \hline\hline
+    \textbf{Ukupno} & \textbf{4 od 5} & \textbf{3 od 5} \\ \hline
+  \end{tabularx}
+\end{table}
+
+AI set nije otkrio BUG-01, iako sadrži kombinaciju koja ga izaziva.
+Defekt se javlja pri filtriranju proizvoda kada su izabrani valuta EUR i
+cijena preko 1500~KM, a u AI setu ta kombinacija postoji jedino u testu TC35.
+Isti test, međutim, kombinuje gosta i ekspresnu dostavu, što zabranjuje
+ograničenje C2. Aplikacija zato prije filtriranja odbija cijeli zahtjev i
+prikazuje poruku o grešci, pa se dio koda u kojem je defekt nikad ne izvrši.
+Kombinacija je tako bila zapisana u testu, ali nikad stvarno ispitana. PICT
+set istu kombinaciju sadrži u tri validna testa (TC05, TC12 i TC17) i sva tri
+otkrivaju defekt.
+
+Peti defekt nije otkrio nijedan set. On se javlja tek kada su istovremeno
+izabrani valuta USD, Premium korisnik i sortiranje po ocjeni, a pairwise
+testiranje garantuje samo da se svaki par vrijednosti pojavi u nekom testu,
+ne i svaka trojka. Nijedan test iz oba seta ne sadrži ovu kombinaciju tri
+vrijednosti.

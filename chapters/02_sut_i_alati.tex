@@ -2,10 +2,6 @@
 
 \section{Opis testiranog sistema (SUT)}
 
-\popuni{Opisati izabrani sistem: naziv, URL, namjena, koje opcije
-filtriranja/pretrage ili koje konfiguracije okruženja (OS, browser,
-rezolucija, jezik, tip korisnika, način plaćanja) se testiraju i zašto je
-sistem pogodan za kombinatorno testiranje.}
 
 Za SUT (System Under Test) korištena je web
 aplikacija \textbf{TechFilter.ba} koja predstavlja internet shop računarske i
@@ -49,6 +45,13 @@ sekciji~\ref{sec:ogranicenja}.
 %   \caption{Izgled testiranog sistema}
 %   \label{fig:sut}
 % \end{figure}
+
+
+Da bi se efikasnost testnih setova mogla izmjeriti, u aplikaciju je namjerno
+ubačeno pet interakcijskih defekata (engl. \emph{fault seeding}). Četiri se
+ispoljavaju samo za određeni par vrijednosti parametara, a jedan tek za
+kombinaciju tri vrijednosti.
+
 
 \section{Korišteni alati}
 

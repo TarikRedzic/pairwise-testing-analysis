@@ -36,6 +36,14 @@ Međutim, kada je zahtjev za garancijom uklonjen, AI je ipak generisao set sa gr
 
 \section{Ograničenja istraživanja}
 
-\popuni{Npr. jedan SUT, jedan AI alat i ograničen broj pokušaja; rezultat AI
-alata zavisi od formulacije upita i verzije modela; pairwise testiranje ne
-otkriva defekte koji nastaju interakcijom tri ili više parametara.}
+Rezultati ovog istraživanja imaju nekoliko ograničenja.
+Testiran je jedan sistem, razvijen za potrebe istraživanja, sa namjerno ubačenim defektima.
+Takvi defekti su jasno definisani i uvijek se ispoljavaju za svoju kombinaciju, dok su greške u stvarnim aplikacijama raznovrsnije, pa se dobijeni omjer otkrivenih defekata ne može direktno prenijeti na druge sisteme.
+
+AI dio eksperimenta proveden je sa jednim alatom i jednim uspješnim pokušajem generisanja.
+Kako rezultat zavisi od formulacije upita i verzije modela, drugi alat ili drugačiji upit mogao bi dati bolji ili lošiji set, a pouzdaniji zaključak zahtijevao bi više pokušaja i poređenje više alata.
+
+Pairwise testiranje garantuje samo pokrivenost parova, pa defekt višeg reda iz tabele~\ref{tab:otkrivanje} nije mogao biti sistematski otkriven.
+Za takve defekte potrebno je 3-way testiranje, uz znatno veći broj testova.
+
+Konačno, testovi su izvršeni samo u pregledniku Chromium, a oracle je provjeren na referentnoj verziji koju je razvio isti tim, pa zajednička pogrešna interpretacija specifikacije ne bi bila otkrivena.

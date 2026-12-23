@@ -7,16 +7,17 @@ testa pokriva svih 337 validnih parova i smanjuje broj izvršavanja za
 99,88\,\%.
 AI je generisao 36 testova, odnosno 12 više od PICT-a, ali pokrio je samo
 314 validnih parova (93,18\,\%) i uključio šest kombinacija koje krše
-poslovna ograničenja.
-Playwright oracle prošao je svih 24 testa na referentnoj verziji shopa.
-Na verziji sa ubačenim greškama PICT i AI testovi zajedno su potvrdili četiri
-defekta:
-pogrešno filtriranje cijene u EUR, izostavljanje Samsung tableta, pogrešnu
-cijenu dostave za Premium korisnika pri ličnom preuzimanju i obrnuto
-sortiranje refurbished proizvoda po cijeni.
-AI skup je izvršio iste provjere, ali njegova nepotpuna pokrivenost i
-nevalidne kombinacije pokazuju da se AI generisani skup ne može koristiti
-bez nezavisne provjere.
-Za ovaj model PICT je pouzdaniji izbor za generisanje pairwise testova,
-dok AI može pomoći pri pisanju modela i pomoćnog koda ako se njegov rezultat
-provjeri prema specifikaciji.
+poslovna ograničenja, a greške su se
+koncentrisale oko vrijednosti iz ograničenja.
+Oba seta su automatizovana u alatu Playwright, uz oracle koji očekivani
+rezultat računa nezavisno od aplikacije, iz kataloga i specifikacije.
+Na referentnoj verziji bez defekata prošlo je svih 24 PICT testa, čime je
+potvrđeno da su neuspjeli testovi na verziji sa defektima posljedica grešaka
+u aplikaciji, a ne u samim testovima. Pri tom izvršavanju PICT set otkrio je
+četiri od pet ubačenih defekata, a AI set tri. Jedan nepokriven par AI seta
+značio je stvarno propušten defekt. Peti defekt nije otkrio nijedan set, jer
+nastaje interakcijom tri parametra, što pokazuje granicu pairwise pristupa.
+
+Za generisanje pairwise testova algoritamski generator je pouzdaniji izbor.
+AI može pomoći pri modeliranju i pisanju pomoćnog koda, ali samo uz nezavisnu
+provjeru rezultata.
